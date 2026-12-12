@@ -568,6 +568,11 @@ h2 {
   gap: 1rem;
 }
 
+.seccionherramienta-completa {
+  grid-column: 1 / -1;
+  border-color: rgba(45, 212, 191, 0.4);
+}
+
 .subtitulo-seccion {
   margin: 0;
   font-size: 1.05rem;

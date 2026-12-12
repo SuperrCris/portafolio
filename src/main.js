@@ -24,6 +24,11 @@ const tecs = {
   blender: { nombre: 'Blender', imagen: '/assets/blender.svg' },
   paintnet: { nombre: 'Paint.NET', imagen: '/assets/paintnet.png' },
   audacity: { nombre: 'Audacity', imagen: '/assets/audacity.svg' },
+  mcp: { nombre: 'MCP', imagen: '/assets/mcp.svg' },
+  copilot: { nombre: 'GitHub Copilot', imagen: '/assets/copilot.svg' },
+  claude: { nombre: 'Claude Code', imagen: '/assets/claude.svg' },
+  githubActions: { nombre: 'GitHub Actions', imagen: '/assets/github-actions.svg' },
+  pest: { nombre: 'Pest', imagen: '/assets/pest.svg' },
 };
 
 const tecnologias = {
@@ -57,6 +62,13 @@ const tecnologias = {
     tecs.paintnet,
     tecs.audacity,
   ],
+  ingenieria: [
+    tecs.mcp,
+    tecs.copilot,
+    tecs.claude,
+    tecs.githubActions,
+    tecs.pest,
+  ],
 };
 
 // Datos de proyectos y sus galerías (Software Full-Stack primero, luego Videojuegos)
@@ -71,7 +83,8 @@ const proyectos = {
     highlights: [
       'Arquitectura de dominio en Laravel 13 + PostgreSQL con control por roles (administrador/recepcionista), auditoría y respaldos SQL.',
       'Puente local en Java 21 para lectores de huella DigitalPersona (autenticación e identificación 1:N) e impresión automática de recibos.',
-      'Reportes financieros con exportación a CSV/Excel, API versionada (/api/v1), 114 pruebas automatizadas con Pest y CI/CD en GitHub Actions.',
+      'Reportes financieros con exportación a CSV/Excel y API versionada (/api/v1).',
+      'Flujo de ingeniería asistido por agentes y skills especializados por dominio (BD, UX y hardware), validado con 114 pruebas Pest y CI/CD en GitHub Actions.',
     ],
     repo: 'https://github.com/SuperrCris/bodyevolutiongym',
     tecnologias: [tecs.laravel, tecs.php, tecs.java, tecs.sql, tecs.tailwind, tecs.javascript],
@@ -150,6 +163,7 @@ const proyectos = {
       'Resolución simultánea por fases (movimiento, conflictos de destino, ataques y áreas explosivas) con 4 tipos de movimiento y 4 de ataque.',
       '14 unidades con habilidades distintas (nigromancia, curación, evolución y proyectiles), economía de monedas de acción y guía interactiva integrada.',
       'Modos local para 2 jugadores, contra CPU y multijugador online, publicado en itch.io para Windows y Android.',
+      'Pipeline asistido por IA con servidor MCP para Unreal Engine, agentes personalizados de documentación/cumplimiento y prototipado 3D (Tripo3D), bajo arquitectura y revisión del equipo.',
     ],
     enlaces: [
       {
@@ -163,7 +177,7 @@ const proyectos = {
         clase: 'boton-linkedin',
       },
     ],
-    tecnologias: [tecs.unreal],
+    tecnologias: [tecs.unreal, tecs.mcp],
     items: [
       { tipo: 'imagen', src: '/assets/augurio-cover.webp' },
       { tipo: 'imagen', src: '/assets/augurio-2.webp' },
