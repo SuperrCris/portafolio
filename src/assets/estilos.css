@@ -417,6 +417,10 @@ h2 {
   border-color: var(--acento-proyecto, #2dd4bf);
 }
 
+.proyecto[hidden] {
+  display: none;
+}
+
 .proyecto .imagen {
   position: relative;
   height: 155px;
@@ -541,12 +545,35 @@ h2 {
   object-fit: contain;
 }
 
-.proyecto-cta {
+.proyecto-pie {
   margin-top: auto;
-  padding-top: 0.55rem;
+  padding-top: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.proyecto-cta {
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--acento-proyecto, #63e6be);
+}
+
+.proyecto-enlace-directo {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.proyecto-enlace-directo:hover {
+  color: #ffffff;
+  border-color: var(--acento-proyecto, #63e6be);
 }
 
 /* Habilidades y herramientas */
