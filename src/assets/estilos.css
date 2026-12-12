@@ -111,6 +111,10 @@ body::before {
 }
 
 .nav-marca img {
+  height: 28px;
+  width: auto;
+  display: block;
+  object-fit: contain;
   image-rendering: pixelated;
 }
 

@@ -9,7 +9,7 @@
   "background_color": "#060144",
   "icons": [
     {
-        "src": "/assets/planeta.png",
+        "src": "/assets/favicon.png",
         "sizes": "512x512",
         "type": "image/png",
       "purpose": "any"
