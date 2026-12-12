@@ -8,117 +8,136 @@
     <link rel="stylesheet" href="/src/assets/cv.css" />
   </head>
   <body>
-    <main class="cv" aria-label="Curriculum vitae de Cristian Gámez">
-      <header class="encabezado">
-        <div class="encabezado-texto">
-          <p class="etiqueta">Curriculum vitae</p>
-          <h1>Cristian Gámez</h1>
-          <p class="rol">Desarrollador de Software Full-Stack &bull; Aplicaciones Web, Móviles y Videojuegos</p>
-          <p class="contacto">creadorcris@gmail.com &bull; portafolio-de-cristian-gamez.web.app &bull; github.com/SuperrCris &bull; linkedin.com/in/cristian-fernando-escalante-gamez-50576b268</p>
-        </div>
-        <img class="retrato" src="/assets/fotomia.webp" alt="Retrato de Cristian Gámez" />
+    <main class="page" aria-label="Curriculum Vitae de Cristian Gámez">
+      <header class="header">
+        <h1>Cristian Gámez</h1>
+        <p class="headline">Desarrollador de Software Full-Stack · Aplicaciones Web, Móviles, APIs e Integración con Hardware</p>
+        <p class="contact">
+          <a href="mailto:creadorcris@gmail.com">creadorcris@gmail.com</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="https://portafolio-de-cristian-gamez.web.app/">portafolio-de-cristian-gamez.web.app</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="https://github.com/SuperrCris">github.com/SuperrCris</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="https://www.linkedin.com/in/cristian-fernando-escalante-gamez-50576b268">LinkedIn</a>
+        </p>
       </header>
 
-      <section class="resumen">
-        <h2>Perfil</h2>
+      <section class="summary">
+        <h2>Perfil Profesional</h2>
         <p>
-          Desarrollador de software Full-Stack enfocado en aplicaciones web y móviles en producción, APIs e integración
-          con hardware (biometría y terminales de pago), con formación creativa adicional en videojuegos
-          multiplataforma. Entrego sistemas completos desde la arquitectura y pruebas automatizadas hasta el despliegue.
+          Ingeniero en Software Full-Stack con experiencia llevando aplicaciones web, móviles y APIs a producción,
+          integrando servicios en la nube y hardware local (lectores biométricos y terminales de pago). Combino
+          ingeniería orientada a calidad —pruebas automatizadas, RBAC, auditoría, CI/CD y flujos asistidos por IA con
+          MCP/agentes— con experiencia creativa en videojuegos multiplataforma.
         </p>
       </section>
 
-      <div class="dos-columnas">
-        <section>
-          <h2>Competencias técnicas</h2>
-          <div class="bloque-habilidad">
-            <h3>Lenguajes y frameworks</h3>
-            <p>PHP, Laravel, Go, Java, C#, Flutter, JavaScript, Tailwind CSS, HTML y CSS.</p>
-          </div>
-          <div class="bloque-habilidad">
-            <h3>Datos, nube, calidad e IA</h3>
-            <p>PostgreSQL, SQL, NoSQL, Firebase, Firestore, Google Cloud, Pest, GitHub Actions y flujos agénticos (MCP, Antigravity, Copilot, Claude Code).</p>
-          </div>
-          <div class="bloque-habilidad">
-            <h3>Videojuegos y diseño</h3>
-            <p>Unreal Engine, Unity, Construct 3, GameMaker Studio 2, AdMob, Blender, Paint.NET y Audacity.</p>
-          </div>
-        </section>
+      <section>
+        <h2>Habilidades Técnicas</h2>
+        <ul class="skills-list">
+          <li><span class="skill-label">Lenguajes:</span> Go, Java, C#, JavaScript, SQL, HTML5, CSS3, PHP</li>
+          <li><span class="skill-label">Frameworks y UI:</span> Laravel, Flutter, Tailwind CSS</li>
+          <li><span class="skill-label">Datos y Nube:</span> PostgreSQL, NoSQL, Firebase, Cloud Firestore, Google Cloud Platform (GCP)</li>
+          <li><span class="skill-label">Ingeniería, Calidad e IA:</span> APIs REST, Control de Roles (RBAC), Auditoría, Pest (Testing), GitHub Actions (CI/CD), MCP (Model Context Protocol), Antigravity, GitHub Copilot, Claude Code</li>
+          <li><span class="skill-label">Videojuegos y Diseño:</span> Unreal Engine, Unity, Construct 3, GameMaker Studio 2, AdMob, Blender, Paint.NET, Audacity</li>
+        </ul>
+      </section>
 
-        <section>
-          <h2>Enfoque profesional</h2>
-          <ul class="lista-enfoque">
-            <li>Aplicaciones web, móviles y de escritorio en producción.</li>
-            <li>APIs REST, nube e integración con hardware local.</li>
-            <li>Control de roles, auditoría, pruebas, CI/CD y flujos asistidos por IA (MCP/agentes).</li>
-            <li>Videojuegos interactivos y diseño visual propio.</li>
+      <section>
+        <h2>Proyectos Destacados</h2>
+
+        <article class="entry">
+          <div class="entry-header">
+            <div class="entry-title-group">
+              <h3>Body Evolution Gym — Sistema Web y Biométrico</h3>
+              <a class="entry-link" href="https://github.com/SuperrCris/bodyevolutiongym">[GitHub]</a>
+            </div>
+            <span class="entry-meta">En producción</span>
+          </div>
+          <p class="entry-stack">Laravel 13 · Java 21 · PostgreSQL · Tailwind CSS · JavaScript · Pest · GitHub Actions · PHP</p>
+          <ul class="bullets">
+            <li>Diseñé y desplegué la plataforma web en operación diaria para gestión de socios, membresías, ventas, egresos, reportes financieros (CSV/Excel) y API REST versionada (/api/v1), con arquitectura de dominio en Laravel 13 + PostgreSQL, RBAC, auditoría y respaldos SQL.</li>
+            <li>Desarrollé un puente local en Java 21 para lectores de huella DigitalPersona (autenticación e identificación 1:N) e impresión automática de recibos térmicos en recepción.</li>
+            <li>Apliqué un flujo de ingeniería asistido por agentes y skills por dominio (BD, UX y hardware), respaldado por 114 pruebas automatizadas en Pest y CI/CD en GitHub Actions.</li>
           </ul>
-        </section>
-      </div>
-
-      <section class="proyectos">
-        <h2>Proyectos seleccionados</h2>
-
-        <article class="proyecto">
-          <div class="proyecto-titulo">
-            <h3>Body Evolution Gym</h3>
-            <p>Sistema web en producción</p>
-          </div>
-          <p>
-            Aplicación para operación diaria de gimnasio: clientes, membresías, ventas, egresos, auditoría y reportes
-            CSV/Excel. Integra puente local en Java 21 para lectores DigitalPersona (1:N) e impresión de tickets, con
-            114 pruebas Pest y CI/CD automático.
-          </p>
-          <p class="tecnologias">Laravel &bull; PHP &bull; Java 21 &bull; PostgreSQL &bull; Tailwind CSS &bull; Pest &bull; GitHub Actions</p>
         </article>
 
-        <article class="proyecto">
-          <div class="proyecto-titulo">
-            <h3>Punto de venta para gimnasio</h3>
-            <p>En desarrollo</p>
+        <article class="entry">
+          <div class="entry-header">
+            <div class="entry-title-group">
+              <h3>Pez vs Anzuelos — Videojuego Móvil</h3>
+            </div>
+            <span class="entry-meta">Google Play Store</span>
           </div>
-          <p>
-            Sistema multi-sucursal para ventas e inventario. Integra APIs en Go con Mercado Pago Point Smart 2 y
-            sincronización en tiempo real en Google Cloud y Firestore.
-          </p>
-          <p class="tecnologias">Flutter &bull; Go &bull; Google Cloud &bull; Firestore &bull; APIs de Mercado Pago</p>
+          <p class="entry-stack">Construct 3 · Firebase · Google Cloud · AdMob · Paint.NET · Audacity</p>
+          <ul class="bullets">
+            <li>Desarrollé y publiqué en Google Play Store un videojuego móvil casual de reflejos y supervivencia, cubriendo programación, diseño visual original y producción de audio de principio a fin.</li>
+            <li>Implementé monetización móvil completa integrando anuncios con AdMob y compras dentro de la aplicación, junto con servicios y gestión de datos en Firebase y Google Cloud.</li>
+          </ul>
         </article>
 
-        <article class="proyecto">
-          <div class="proyecto-titulo">
-            <h3>Test Belarmino digital</h3>
-            <p>Tesis universitaria</p>
+        <article class="entry">
+          <div class="entry-header">
+            <div class="entry-title-group">
+              <h3>Test Belarmino Digital — Plataforma de Orientación Vocacional</h3>
+            </div>
+            <span class="entry-meta">Proyecto educativo · Contribución</span>
           </div>
-          <p>
-            Plataforma digital de orientación vocacional para estudiantes de nuevo ingreso con 4 inventarios, guardado en
-            la nube y exportación automática a Excel.
-          </p>
-          <p class="tecnologias">Flutter &bull; Firebase &bull; Google Cloud</p>
+          <p class="entry-stack">Flutter · Firebase · Google Cloud</p>
+          <ul class="bullets">
+            <li>Digitalicé el test vocacional Belarmino en Flutter como contribución para un proyecto de investigación universitaria, con 4 inventarios interactivos de aptitudes, intereses y preferencias para alumnos de nuevo ingreso.</li>
+            <li>Integré persistencia en la nube (Firebase/GCP) y exportación automática de resultados a Excel para agilizar la labor del departamento de orientación.</li>
+          </ul>
         </article>
 
-        <article class="proyecto">
-          <div class="proyecto-titulo">
-            <h3>Augurio (The Chess Director's Cut)</h3>
-            <p>2026 Epic AI MegaJam</p>
+        <article class="entry">
+          <div class="entry-header">
+            <div class="entry-title-group">
+              <h3>Augurio (The Chess Director's Cut)</h3>
+              <a class="entry-link" href="https://crisgamez.itch.io/augurio-the-chess-directors-cut">[itch.io]</a>
+            </div>
+            <span class="entry-meta">Epic AI MegaJam 2026</span>
           </div>
-          <p>
-            Juego táctico por turnos simultáneos en tablero 10×10 con 14 unidades, resolución de colisiones, modos
-            local/CPU/multijugador online y flujo con Unreal Engine MCP y agentes personalizados (Windows y Android).
-          </p>
-          <p class="tecnologias">Unreal Engine &bull; MCP &bull; Multijugador Online &bull; Windows &bull; Android</p>
+          <p class="entry-stack">Unreal Engine · MCP · Multijugador Online · Windows · Android</p>
+          <ul class="bullets">
+            <li>Co-desarrollé en equipo (ChafazonGames) un juego táctico por turnos simultáneos en tablero 10×10 con 14 unidades, resolución por fases (movimiento, colisiones y ataques) y modos local, CPU y multijugador online.</li>
+            <li>Implementé un pipeline asistido por IA con servidor MCP para Unreal Engine y agentes personalizados de documentación y cumplimiento, publicado en itch.io para Windows y Android.</li>
+          </ul>
         </article>
 
-        <article class="proyecto">
-          <div class="proyecto-titulo">
-            <h3>Pez vs Anzuelos &bull; CMM &bull; RUNFO &bull; Intercambios Gutierrada</h3>
-            <p>Otros proyectos y videojuegos</p>
+        <article class="entry">
+          <div class="entry-header">
+            <div class="entry-title-group">
+              <h3>Otros Proyectos de Software y Videojuegos</h3>
+            </div>
+            <span class="entry-meta">En desarrollo · Educativo · Game Jam</span>
           </div>
-          <p>
-            Juego móvil publicado en Play Store con AdMob/compras in-app; MVP educativo en Unity; arcade procedural
-            (Opera Game Jam 2020); y app móvil en Flutter/Firebase para intercambios navideños.
-          </p>
-          <p class="tecnologias">Unity &bull; C# &bull; Construct 3 &bull; GameMaker Studio 2 &bull; Flutter &bull; Firebase</p>
+          <p class="entry-stack">Flutter · Go · Google Cloud · Firestore · Mercado Pago APIs · Unity · C# · GameMaker Studio 2 · Firebase</p>
+          <ul class="bullets">
+            <li><strong>Punto de Venta Multi-Sucursal para Gimnasio</strong> (En desarrollo): Cliente Flutter, APIs en Go con terminales Mercado Pago Point Smart 2 y sincronización en Google Cloud/Firestore.</li>
+            <li><strong>Círculos Mágicos Matemáticos</strong> (MVP Unity/C#): 4 minijuegos educativos de aritmética validados junto al autor del método pedagógico.</li>
+            <li><strong>RUNFO</strong> (Opera Game Jam 2020): Videojuego arcade con generación procedural de terreno y pixel art propio creado en 2 semanas.</li>
+            <li><strong>Intercambios Gutierrada</strong> (Flutter · Firebase): Aplicación móvil en tiempo real para organizar sorteos e intercambios familiares.</li>
+          </ul>
         </article>
+      </section>
+
+      <section>
+        <h2>Educación</h2>
+        <div class="edu-row">
+          <p class="edu-main"><strong>Ingeniería en Software</strong> — Instituto Tecnológico de Sonora (ITSON)</p>
+          <span class="entry-meta">2020 – 2026</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Idiomas</h2>
+        <p class="languages-line">
+          <strong>Español:</strong> Nativo
+          <span class="sep" aria-hidden="true"> | </span>
+          <strong>Inglés:</strong> C1 (Avanzado — comunicación profesional y técnica)
+        </p>
       </section>
     </main>
   </body>
