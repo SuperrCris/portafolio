@@ -25,6 +25,7 @@ const tecs = {
   paintnet: { nombre: 'Paint.NET', imagen: '/assets/paintnet.png' },
   audacity: { nombre: 'Audacity', imagen: '/assets/audacity.svg' },
   mcp: { nombre: 'MCP', imagen: '/assets/mcp.svg' },
+  antigravity: { nombre: 'Antigravity', imagen: '/assets/antigravity.svg' },
   copilot: { nombre: 'GitHub Copilot', imagen: '/assets/copilot.svg' },
   claude: { nombre: 'Claude Code', imagen: '/assets/claude.svg' },
   githubActions: { nombre: 'GitHub Actions', imagen: '/assets/github-actions.svg' },
@@ -64,6 +65,7 @@ const tecnologias = {
   ],
   ingenieria: [
     tecs.mcp,
+    tecs.antigravity,
     tecs.copilot,
     tecs.claude,
     tecs.githubActions,
