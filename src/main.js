@@ -65,7 +65,6 @@ const proyectos = {
     titulo: 'Body Evolution Gym',
     categoria: 'software',
     estado: 'En producción',
-    destacado: true,
     acento: '#2dd4bf',
     descripcionbreve: 'Sistema web y biométrico en operación diaria para un gimnasio: clientes, membresías, ventas, reportes financieros y acceso por huella.',
     descripcion: 'Aplicación web en producción que digitaliza la operación diaria de un gimnasio, integrando administración de socios, finanzas, auditoría y hardware local en recepción.',
@@ -354,7 +353,7 @@ function generarProyectos(filtro = filtroActivo) {
 
   lista.forEach(([id, proyecto]) => {
     const div = document.createElement('div');
-    div.className = `proyecto${proyecto.destacado ? ' proyecto-destacado' : ''}`;
+    div.className = 'proyecto';
     div.id = id;
     div.style.setProperty('--acento-proyecto', proyecto.acento || '#63e6be');
     div.setAttribute('data-galeria', id);
@@ -379,14 +378,9 @@ function generarProyectos(filtro = filtroActivo) {
       tecnologiasHTML += '</div>';
     }
 
-    const badgeDestacado = proyecto.destacado
-      ? '<span class="proyecto-badge proyecto-badge-destacado">Destacado</span>'
-      : '';
-
     div.innerHTML = `
       <div class="imagen" aria-hidden="true">
         <div class="proyecto-badges">
-          ${badgeDestacado}
           <span class="proyecto-badge">${proyecto.estado}</span>
         </div>
       </div>
