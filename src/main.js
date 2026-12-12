@@ -404,7 +404,7 @@ function generarProyectos(filtro = filtroActivo) {
         <h3>${proyecto.titulo}</h3>
         <p>${proyecto.descripcionbreve}</p>
         ${tecnologiasHTML}
-        <span class="proyecto-cta" aria-hidden="true">Ver arquitectura y galería →</span>
+        <span class="proyecto-cta" aria-hidden="true">Ver más</span>
       </div>
     `;
 
