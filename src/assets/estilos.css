@@ -61,7 +61,7 @@ body::before{
     position: fixed;
     inset: -10px;
     z-index: -1;
-    background-image: url('./fondoport.png');
+    background-image: url('/assets/fondoport.png');
     image-rendering: pixelated;
     background-size: 1200px auto;
     background-repeat: repeat;
@@ -101,7 +101,7 @@ body::before{
 	width: min(30%, 480px);
 	height: auto;
 	flex: 0 1 42%;
-    background-image: url('./planeta.png');
+    background-image: url('/assets/planeta.png');
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
@@ -142,7 +142,6 @@ p{
 }
 
 .presentacion h2{
-    color: var(--color);
     font-family: var(--font-family) !important;
 }
 
@@ -267,39 +266,46 @@ section{
 		box-shadow: 0 16px 32px rgba(0, 0, 0, 0.18);
 	}
 
+	.proyecto#bodyevolutiongym .imagen{
+		background-image: url('/assets/beg-clientes.webp');
+		background-size: cover;
+		background-position: top center;
+	}
+
 	.proyecto#pez .imagen{
-		background-image: url(./fondopva.webp);
+		background-image: url('/assets/fondopva.webp');
 		background-size: cover;
 	}
 
 	.proyecto#runfo .imagen{
-		background-image: url(./runfospl.webp);
+		background-image: url('/assets/runfospl.webp');
 		background-size: cover;
 	}	
 	
 	.proyecto#cmm .imagen{
-		background-image: url(./cmm.webp);
+		background-image: url('/assets/cmm.webp');
 		background-size: cover;
 	}
 
 		.proyecto#vocacional .imagen{
-		background-image: url(./vocacional.webp);
+		background-image: url('/assets/vocacional.webp');
 		background-size: cover;
 	}
 
 			.proyecto#intercambio .imagen{
-		background-image: url(./intercambios.webp);
+		background-image: url('/assets/intercambios.webp');
 		background-size: cover;
 	}
 				.proyecto#pov .imagen{
-		background-image: url(./pov.webp);
+		background-image: url('/assets/pov.webp');
 		background-size: cover;
 	}
 
 
 
-	.proyecto h1{
-		font-size: 3cqh;
+	.proyecto h3{
+		font-size: 1.35rem;
+		font-weight: 700;
 		margin: 0 0 0.5rem 0;
 		font-family: var(--font-family);
 		color: var(--text-color);
@@ -406,6 +412,13 @@ section{
         align-items: stretch;
     }
 
+	.sobremi p{
+		margin: 0;
+		line-height: 1.55;
+		font-weight: normal;
+		text-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+	}
+
 	.sobremi h1{
     background: var(--gradiente-azul);
     -webkit-background-clip: text;
@@ -415,60 +428,6 @@ section{
 
 
 
-
-@media (max-width: 720px) {
-    .presentacion{
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .foto{
-        width: 100%;
-        max-width: 100px;
-    }
-
-    .detalles{
-            justify-content: center;
-    }
-	.descripcion-sobre-mi {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
-	.contenedorproyectos {
-		grid-template-columns: repeat(2, 1fr);
-	}
-
-
-	.cajadeherramientas {
-		grid-template-columns: repeat(auto-fit, 25px);
-		grid-template-rows: 2fr;
-		font-size: 0.8rem;
-	}
-
-}
-
-@media (max-width: 500px) {
-	.contenedorproyectos {
-		grid-template-columns: 1fr;
-	}
-
-	.cajadeherramientas-contenedor {
-		grid-template-columns: repeat(auto-fit, 50px);
-		grid-template-rows: 2fr;
-		font-size: 0.8rem;
-	}
-	
-    .cajadeherramientas {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, 50px);
-        gap: 1rem;
-        justify-items: center;
-				box-shadow: none;
-		
-    }
-
-}
 
 	h3{
 		font-weight: normal;
@@ -487,10 +446,9 @@ section{
         grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
         gap: 1rem;
         justify-items: center;
-				box-shadow: none;
-		
+		box-shadow: none;
     }
-	    .cajadeherramientas-contenedor {
+	.cajadeherramientas-contenedor {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 1rem;
@@ -498,22 +456,66 @@ section{
 		background-color: transparent;
 		box-shadow: none;
     }
-	
 
 	.tecnologia {
 		display: flex;
-		    text-align: center;
+		text-align: center;
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
 		gap: 0.5rem;
-		width: stretch;
+		width: 100%;
 		height: 130px;
 		border: 1px solid #409c94;
-		
 		background: linear-gradient(180deg, #2c437a50 0%, #1e3a5f50 50%, #409c9450 100%);
 		transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 	}
+
+@media (max-width: 720px) {
+    .presentacion{
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .foto{
+        width: 100%;
+        max-width: 100px;
+    }
+
+    .detalles{
+        justify-content: center;
+    }
+
+	.descripcion-sobre-mi {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+	.contenedorproyectos {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.cajadeherramientas-contenedor {
+		grid-template-columns: 1fr;
+	}
+
+	.cajadeherramientas {
+		grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+		font-size: 0.85rem;
+	}
+}
+
+@media (max-width: 500px) {
+	.contenedorproyectos {
+		grid-template-columns: 1fr;
+	}
+
+	.cajadeherramientas {
+		grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+		gap: 0.75rem;
+		font-size: 0.8rem;
+	}
+}
 
 	.tecnologia:hover {
 		background-color: #036bf3;
@@ -550,7 +552,7 @@ section{
 		aspect-ratio: 1 / 1;
 		width: 25cqh;
 		height: auto;
-		background-image: url('./fotomia.webp');
+		background-image: url('/assets/fotomia.webp');
 		background-size: cover;
 		background-position: center;
 		clip-path: circle();
@@ -766,6 +768,9 @@ section{
 	}
 
 	.modal-thumbnail {
+		position: relative;
+		padding: 0;
+		background: #0d0d1a;
 		width: 70px;
 		height: 70px;
 		border-radius: 8px;
@@ -774,6 +779,43 @@ section{
 		border: 2px solid transparent;
 		transition: all 0.2s ease;
 		flex-shrink: 0;
+	}
+
+	.modal-thumbnail-play {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: rgba(0, 0, 0, 0.45);
+		color: #ffffff;
+		font-size: 1.25rem;
+		pointer-events: none;
+	}
+
+	.modal-enlaces {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 1rem;
+	}
+
+	.modal-enlace {
+		min-height: 38px;
+		padding: 0 1rem;
+		margin-bottom: 0;
+		font-size: 0.9rem;
+	}
+
+	.proyecto:focus-visible,
+	.boton:focus-visible,
+	.modal-thumbnail:focus-visible,
+	.modal-cerrar:focus-visible,
+	.modal-anterior:focus-visible,
+	.modal-siguiente:focus-visible {
+		outline: 3px solid #63e6be;
+		outline-offset: 2px;
 	}
 
 	.modal-thumbnail img,

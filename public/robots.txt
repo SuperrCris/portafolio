@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://portafolio-de-cristian-gamez.web.app/sitemap.xml
