@@ -125,7 +125,7 @@ const proyectos = {
   intercambio: {
     titulo: 'Intercambios Gutierrada',
     categoria: 'software',
-    estado: 'App móvil',
+    estado: 'Proyecto personal',
     acento: '#38bdf8',
     descripcionbreve: 'Aplicación digital para organizar sorteos y gestionar participaciones en intercambios navideños familiares.',
     descripcion: 'Plataforma móvil creada para facilitar la organización, asignación de participantes y seguimiento de intercambios de regalos navideños.',
@@ -195,7 +195,7 @@ const proyectos = {
   cmm: {
     titulo: 'Círculos Mágicos Matemáticos',
     categoria: 'videojuegos',
-    estado: 'Videojuego educativo',
+    estado: 'MVP colaborativo',
     acento: '#fb7185',
     descripcionbreve: 'MVP educativo en Unity que lleva el método didáctico CMM a formato digital con 4 minijuegos interactivos.',
     descripcion: 'Adaptación interactiva del material didáctico Círculos Mágicos Matemáticos, desarrollada en colaboración con compañeros y el autor original para apoyar el aprendizaje lúdico-mnemotécnico.',
@@ -215,7 +215,7 @@ const proyectos = {
   runfo: {
     titulo: 'RUNFO',
     categoria: 'videojuegos',
-    estado: 'Game Jam',
+    estado: 'Opera Game Jam 2020',
     acento: '#818cf8',
     descripcionbreve: 'Juego arcade de acción desarrollado en 2 semanas para la Opera Game Jam 2020 con terreno procedural.',
     descripcion: 'Videojuego arcade donde debes escapar de un OVNI sorteando obstáculos dinámicos, diseñado y programado bajo las restricciones de tiempo de una game jam internacional.',
