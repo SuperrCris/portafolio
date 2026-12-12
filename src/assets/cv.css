@@ -1,6 +1,6 @@
 @page {
   size: A4;
-  margin: 12mm;
+  margin: 10mm 11mm;
 }
 
 :root {
@@ -8,7 +8,6 @@
   --muted: #566176;
   --acento: #006d77;
   --linea: #c7d3dc;
-  --fondo-suave: #edf5f5;
 }
 
 * {
@@ -20,15 +19,15 @@ body {
   color: var(--tinta);
   background: #dce5e8;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 10pt;
-  line-height: 1.38;
+  font-size: 9.4pt;
+  line-height: 1.32;
 }
 
 .cv {
   width: 210mm;
   min-height: 297mm;
   margin: 16px auto;
-  padding: 12mm;
+  padding: 10mm 11mm;
   background: #fff;
 }
 
@@ -36,8 +35,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10mm;
-  padding-bottom: 6mm;
+  gap: 8mm;
+  padding-bottom: 4.5mm;
   border-bottom: 2px solid var(--acento);
 }
 
@@ -54,9 +53,9 @@ body {
 }
 
 .etiqueta {
-  margin: 0 0 2mm;
+  margin: 0 0 1.2mm;
   color: var(--acento);
-  font-size: 8pt;
+  font-size: 7.8pt;
   font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
@@ -71,48 +70,50 @@ p {
 
 h1 {
   margin-bottom: 1mm;
-  font-size: 27pt;
+  font-size: 24pt;
   font-weight: 700;
   letter-spacing: 0;
 }
 
 h2 {
-  margin-bottom: 3mm;
+  margin-bottom: 2.2mm;
   color: var(--acento);
   font-family: Arial, sans-serif;
-  font-size: 11pt;
+  font-size: 10pt;
   letter-spacing: 0.8px;
   text-transform: uppercase;
 }
 
 h3 {
-  margin-bottom: 1mm;
-  font-size: 10.5pt;
+  margin-bottom: 0.7mm;
+  font-size: 9.8pt;
 }
 
 .rol {
-  margin-bottom: 2mm;
+  margin-bottom: 1.5mm;
   color: var(--muted);
-  font-size: 12pt;
+  font-size: 10.5pt;
+  font-weight: 600;
 }
 
 .contacto {
   margin-bottom: 0;
   color: var(--muted);
-  font-size: 8.5pt;
+  font-size: 8pt;
   overflow-wrap: anywhere;
 }
 
 .retrato {
-  width: 31mm;
-  height: 31mm;
+  width: 26mm;
+  height: 26mm;
   border: 1px solid var(--linea);
   border-radius: 50%;
   object-fit: cover;
+  flex-shrink: 0;
 }
 
 section {
-  margin-top: 6mm;
+  margin-top: 4.5mm;
 }
 
 .resumen p {
@@ -121,12 +122,16 @@ section {
 
 .dos-columnas {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 8mm;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 7mm;
 }
 
 .bloque-habilidad {
-  margin-bottom: 3mm;
+  margin-bottom: 2.2mm;
+}
+
+.bloque-habilidad:last-child {
+  margin-bottom: 0;
 }
 
 .bloque-habilidad p {
@@ -135,53 +140,55 @@ section {
 
 .lista-enfoque {
   margin: 0;
-  padding-left: 5mm;
+  padding-left: 4.5mm;
 }
 
 .lista-enfoque li {
-  margin-bottom: 1.5mm;
+  margin-bottom: 1.3mm;
 }
 
 .proyectos {
-  margin-top: 7mm;
+  margin-top: 5mm;
 }
 
 .proyecto {
-  padding: 3mm 0;
+  padding: 2.4mm 0;
   border-top: 1px solid var(--linea);
   break-inside: avoid;
 }
 
 .proyecto:first-of-type {
   border-top: 0;
+  padding-top: 0;
 }
 
 .proyecto-titulo {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 5mm;
+  gap: 4mm;
 }
 
 .proyecto-titulo h3 {
-  margin-bottom: 1mm;
+  margin-bottom: 0.6mm;
 }
 
 .proyecto-titulo p {
-  margin-bottom: 1mm;
+  margin-bottom: 0.6mm;
   color: var(--muted);
-  font-size: 8.5pt;
+  font-size: 8pt;
   text-align: right;
+  white-space: nowrap;
 }
 
 .proyecto > p:not(.tecnologias) {
-  margin-bottom: 1mm;
+  margin-bottom: 0.8mm;
 }
 
 .tecnologias {
   margin-bottom: 0;
   color: var(--acento);
-  font-size: 8.25pt;
+  font-size: 7.9pt;
   font-weight: 700;
 }
 

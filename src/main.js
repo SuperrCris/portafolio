@@ -2,24 +2,24 @@ import './assets/estilos.css';
 
 // Datos de tecnologías
 const tecs = {
-  flutter: { nombre: 'Flutter', imagen: '/assets/flutter.svg' },
+  php: { nombre: 'PHP', imagen: '/assets/php.svg' },
   go: { nombre: 'Go', imagen: '/assets/go.svg' },
   java: { nombre: 'Java', imagen: '/assets/java.svg' },
   csharp: { nombre: 'C#', imagen: '/assets/csharp.svg' },
-  php: { nombre: 'PHP', imagen: '/assets/php.svg' },
+  javascript: { nombre: 'JavaScript', imagen: '/assets/js.svg' },
   html: { nombre: 'HTML', imagen: '/assets/html.svg' },
   css: { nombre: 'CSS', imagen: '/assets/css.svg' },
-  javascript: { nombre: 'JavaScript', imagen: '/assets/js.svg' },
-  nosql: { nombre: 'NoSQL', imagen: '/assets/nosql.svg' },
-  sql: { nombre: 'SQL', imagen: '/assets/sql.svg' },
   laravel: { nombre: 'Laravel', imagen: '/assets/laravel.svg' },
+  flutter: { nombre: 'Flutter', imagen: '/assets/flutter.svg' },
   tailwind: { nombre: 'Tailwind CSS', imagen: '/assets/tailwind.svg' },
-  construct3: { nombre: 'Construct 3', imagen: '/assets/construct3.svg' },
-  gcloud: { nombre: 'GCloud', imagen: '/assets/gcloud.svg' },
-  unity: { nombre: 'Unity', imagen: '/assets/unity.svg' },
-  gamemaker2: { nombre: 'Game Maker Studio 2', imagen: '/assets/gamemaker2.svg' },
+  sql: { nombre: 'SQL / PostgreSQL', imagen: '/assets/sql.svg' },
+  nosql: { nombre: 'NoSQL', imagen: '/assets/nosql.svg' },
   firebase: { nombre: 'Firebase', imagen: '/assets/firebase.svg' },
-  admob: { nombre: 'Admob Ads', imagen: '/assets/admob.svg' },
+  gcloud: { nombre: 'Google Cloud', imagen: '/assets/gcloud.svg' },
+  unity: { nombre: 'Unity', imagen: '/assets/unity.svg' },
+  construct3: { nombre: 'Construct 3', imagen: '/assets/construct3.svg' },
+  gamemaker2: { nombre: 'GameMaker 2', imagen: '/assets/gamemaker2.svg' },
+  admob: { nombre: 'AdMob', imagen: '/assets/admob.svg' },
   blender: { nombre: 'Blender', imagen: '/assets/blender.svg' },
   paintnet: { nombre: 'Paint.NET', imagen: '/assets/paintnet.png' },
   audacity: { nombre: 'Audacity', imagen: '/assets/audacity.svg' },
@@ -27,25 +27,29 @@ const tecs = {
 
 const tecnologias = {
   lenguajes: [
-    tecs.flutter,
+    tecs.php,
     tecs.go,
     tecs.java,
     tecs.csharp,
-    tecs.php,
+    tecs.javascript,
     tecs.html,
     tecs.css,
-    tecs.javascript,
-    tecs.nosql,
-    tecs.sql,
   ],
-  software: [
+  frameworks: [
     tecs.laravel,
+    tecs.flutter,
     tecs.tailwind,
-    tecs.construct3,
-    tecs.gcloud,
-    tecs.unity,
-    tecs.gamemaker2,
+  ],
+  datos: [
+    tecs.sql,
+    tecs.nosql,
     tecs.firebase,
+    tecs.gcloud,
+  ],
+  videojuegos: [
+    tecs.unity,
+    tecs.construct3,
+    tecs.gamemaker2,
     tecs.admob,
     tecs.blender,
     tecs.paintnet,
@@ -53,13 +57,21 @@ const tecnologias = {
   ],
 };
 
-// Datos de proyectos y sus galerías
+// Datos de proyectos y sus galerías (Software Full-Stack primero, luego Videojuegos)
 const proyectos = {
   bodyevolutiongym: {
     titulo: 'Body Evolution Gym',
-    descripcion: 'Aplicación web en producción para la operación diaria de un gimnasio: administración de clientes, renovación de membresías, ventas, egresos, auditoría y reportes financieros con exportación a CSV y Excel. Incluye un puente local en Java 21 para lectores biométricos DigitalPersona (autenticación y verificación 1:N) e impresión automática de recibos en Windows, respaldado por pruebas automatizadas con Pest y CI/CD con despliegue automático.',
-    descripcionbreve: 'Sistema integral web y biométrico para la operación diaria de un gimnasio: clientes, membresías, ventas, reportes financieros y acceso por huella.',
-    color: 'rgba(14, 96, 115, 0.82)',
+    categoria: 'software',
+    estado: 'En producción',
+    destacado: true,
+    acento: '#2dd4bf',
+    descripcionbreve: 'Sistema web y biométrico en operación diaria para un gimnasio: clientes, membresías, ventas, reportes financieros y acceso por huella.',
+    descripcion: 'Aplicación web en producción que digitaliza la operación diaria de un gimnasio, integrando administración de socios, finanzas, auditoría y hardware local en recepción.',
+    highlights: [
+      'Arquitectura de dominio en Laravel 13 + PostgreSQL con control por roles (administrador/recepcionista), auditoría y respaldos SQL.',
+      'Puente local en Java 21 para lectores de huella DigitalPersona (autenticación e identificación 1:N) e impresión automática de recibos.',
+      'Reportes financieros con exportación a CSV/Excel, API versionada (/api/v1), 114 pruebas automatizadas con Pest y CI/CD en GitHub Actions.',
+    ],
     repo: 'https://github.com/SuperrCris/bodyevolutiongym',
     tecnologias: [tecs.laravel, tecs.php, tecs.java, tecs.sql, tecs.tailwind, tecs.javascript],
     items: [
@@ -70,12 +82,75 @@ const proyectos = {
       { tipo: 'imagen', src: '/assets/beg-membresias.webp' },
     ],
   },
+  pov: {
+    titulo: 'Punto de venta para gimnasio',
+    categoria: 'software',
+    estado: 'En desarrollo',
+    acento: '#c084fc',
+    descripcionbreve: 'Punto de venta multi-sucursal para suplementos e inventario con cobro en terminales Mercado Pago Point Smart 2.',
+    descripcion: 'Sistema de punto de venta diseñado específicamente para gimnasios, orientado a agilizar cobros de mostrador, control de inventario y sincronización entre sucursales.',
+    highlights: [
+      'Cliente multiplataforma en Flutter con carrito de compras, filtros por categoría y control de stock en tiempo real.',
+      'APIs desarrolladas en Go que integran las APIs oficiales de Mercado Pago para operar terminales Point Smart 2.',
+      'Infraestructura en Google Cloud y Firestore para alojar y sincronizar información entre distintas sucursales.',
+    ],
+    tecnologias: [tecs.flutter, tecs.go, tecs.gcloud, tecs.nosql],
+    items: [
+      { tipo: 'imagen', src: '/assets/pov.webp' },
+      { tipo: 'imagen', src: '/assets/pov2.webp' },
+    ],
+  },
+  vocacional: {
+    titulo: 'Test Belarmino digital',
+    categoria: 'software',
+    estado: 'Tesis universitaria',
+    acento: '#60a5fa',
+    descripcionbreve: 'Plataforma digital de orientación vocacional para estudiantes de nuevo ingreso con almacenamiento en la nube y exportación a Excel.',
+    descripcion: 'Versión digital del test vocacional Belarmino desarrollada como tesis universitaria para automatizar la evaluación, interpretación de resultados y entrega de reportes.',
+    highlights: [
+      'Aplicación en Flutter con 4 inventarios interactivos de aptitudes, intereses y preferencias universitarias.',
+      'Persistencia en la nube con Firebase y Google Cloud para seguimiento y resguardo de resultados.',
+      'Generación y exportación automática de resultados a Excel para agilizar la labor del departamento de orientación.',
+    ],
+    tecnologias: [tecs.flutter, tecs.firebase, tecs.gcloud],
+    items: [
+      { tipo: 'imagen', src: '/assets/vocacional1.webp' },
+      { tipo: 'imagen', src: '/assets/vocacional2.webp' },
+      { tipo: 'imagen', src: '/assets/vocacional3.webp' },
+      { tipo: 'imagen', src: '/assets/vocacional4.webp' },
+    ],
+  },
+  intercambio: {
+    titulo: 'Intercambios Gutierrada',
+    categoria: 'software',
+    estado: 'App móvil',
+    acento: '#38bdf8',
+    descripcionbreve: 'Aplicación digital para organizar sorteos y gestionar participaciones en intercambios navideños familiares.',
+    descripcion: 'Plataforma móvil creada para facilitar la organización, asignación de participantes y seguimiento de intercambios de regalos navideños.',
+    highlights: [
+      'Interfaz ágil construida en Flutter enfocada en uso sencillo para participantes de todas las edades.',
+      'Sincronización y almacenamiento en tiempo real mediante Firebase.',
+    ],
+    tecnologias: [tecs.flutter, tecs.firebase],
+    items: [
+      { tipo: 'imagen', src: '/assets/intercambios.webp' },
+      { tipo: 'imagen', src: '/assets/intercambios1.webp' },
+      { tipo: 'imagen', src: '/assets/intercambios2.webp' },
+    ],
+  },
   pez: {
     titulo: 'Pez vs Anzuelos',
-    descripcion: 'Un videojuego donde eres un pez que escapa de los anzuelos el mayor tiempo posible. Aquí aprendí a integrar sistemas de monetización tanto de anuncios como de compras dentro de la app. Arte propio con música de artistas de Newgrounds. Un proyecto que estuvo en Play Store, pero que espera un relanzamiento próximamente.',
-    descripcionbreve: 'Un juego casual donde controlas un pez y debes evitar los anzuelos para sobrevivir el mayor tiempo posible. Usa tus reflejos y objetos para ganar más puntos.',
-    color: 'rgba(34, 167, 153, 0.692)',
-    tecnologias: [tecs.construct3, tecs.paintnet, tecs.audacity, tecs.firebase, tecs.admob, tecs.gcloud],
+    categoria: 'videojuegos',
+    estado: 'Play Store',
+    acento: '#34d399',
+    descripcionbreve: 'Videojuego móvil casual de reflejos y supervivencia con monetización integrada y arte propio.',
+    descripcion: 'Videojuego casual publicado anteriormente en Google Play Store donde controlas a un pez que esquiva anzuelos y recolecta potenciadores para superar su puntaje.',
+    highlights: [
+      'Integración completa de monetización móvil: anuncios con AdMob y compras dentro de la aplicación.',
+      'Arte visual original diseñado desde cero y gestión de datos/servicios con Firebase y Google Cloud.',
+      'Actualmente en planes de relanzamiento actualizado.',
+    ],
+    tecnologias: [tecs.construct3, tecs.firebase, tecs.admob, tecs.gcloud, tecs.paintnet, tecs.audacity],
     items: [
       { tipo: 'video', src: '/assets/pva.mp4', poster: '/assets/fondopva.webp' },
       { tipo: 'imagen', src: '/assets/fondopva.webp' },
@@ -85,10 +160,16 @@ const proyectos = {
   },
   cmm: {
     titulo: 'Círculos Mágicos Matemáticos',
-    descripcion: 'Un videojuego que adapta el material didáctico Círculos Mágicos Matemáticos a las pantallas. Este videojuego es una propuesta en pos del aprendizaje matemático de los más pequeños a través del aprendizaje lúdico-mnemotécnico. En colaboración con mis compañeros y el creador del material original, creamos este MVP funcional que consta de 4 minijuegos principales.',
-    descripcionbreve: 'Un juego educativo que lleva el material didáctico CMM a formato digital con juegos que facilitan el aprendizaje matemático.',
-    color: 'rgba(167, 34, 34, 0.692)',
-    tecnologias: [tecs.unity, tecs.paintnet, tecs.audacity],
+    categoria: 'videojuegos',
+    estado: 'Videojuego educativo',
+    acento: '#fb7185',
+    descripcionbreve: 'MVP educativo en Unity que lleva el método didáctico CMM a formato digital con 4 minijuegos interactivos.',
+    descripcion: 'Adaptación interactiva del material didáctico Círculos Mágicos Matemáticos, desarrollada en colaboración con compañeros y el autor original para apoyar el aprendizaje lúdico-mnemotécnico.',
+    highlights: [
+      '4 minijuegos principales implementados en Unity y C# enfocados en aritmética básica para niños.',
+      'Trabajo colaborativo directo con el creador del material pedagógico original para validar mecánicas.',
+    ],
+    tecnologias: [tecs.unity, tecs.csharp, tecs.paintnet, tecs.audacity],
     items: [
       { tipo: 'video', src: '/assets/cmm.mp4', poster: '/assets/cmm.webp' },
       { tipo: 'imagen', src: '/assets/cmm.webp' },
@@ -97,24 +178,17 @@ const proyectos = {
       { tipo: 'imagen', src: '/assets/cmm4.webp' },
     ],
   },
-  vocacional: {
-    titulo: 'Test Belarmino digital',
-    descripcion: 'Este test ayuda a los alumnos de nuevo ingreso a elegir su carrera según sus habilidades y preferencias. Una versión digital de un test ya existente que facilita el proceso de orientación vocacional. Cuenta con exportación a Excel y guardado en la nube. Este proyecto fue creado como parte de una tesis universitaria con el único fin de ayudar.',
-    descripcionbreve: 'Un test vocacional digital que ayuda a los estudiantes a elegir su carrera según sus habilidades y preferencias.',
-    color: 'rgba(34, 34, 167, 0.692)',
-    tecnologias: [tecs.flutter, tecs.firebase, tecs.gcloud],
-    items: [
-      { tipo: 'imagen', src: '/assets/vocacional1.webp' },
-      { tipo: 'imagen', src: '/assets/vocacional2.webp' },
-      { tipo: 'imagen', src: '/assets/vocacional3.webp' },
-      { tipo: 'imagen', src: '/assets/vocacional4.webp' },
-    ],
-  },
   runfo: {
     titulo: 'RUNFO',
-    descripcion: 'Escapa del OVNI mientras sorteas obstáculos. Un videojuego creado para participar en la Opera Game Jam 2020 cuyo tema era UFO y solo se contaba con 2 semanas para desarrollarlo. Arte propio y terreno generado proceduralmente.',
-    descripcionbreve: 'Un juego de acción donde debes escapar de un OVNI mientras evitas obstáculos.',
-    color: 'rgba(48, 19, 214, 0.692)',
+    categoria: 'videojuegos',
+    estado: 'Game Jam',
+    acento: '#818cf8',
+    descripcionbreve: 'Juego arcade de acción desarrollado en 2 semanas para la Opera Game Jam 2020 con terreno procedural.',
+    descripcion: 'Videojuego arcade donde debes escapar de un OVNI sorteando obstáculos dinámicos, diseñado y programado bajo las restricciones de tiempo de una game jam internacional.',
+    highlights: [
+      'Generación procedural de terreno implementada en GameMaker Studio 2.',
+      'Arte pixel-art y edición de audio propios completados en un sprint de 2 semanas.',
+    ],
     tecnologias: [tecs.gamemaker2, tecs.paintnet, tecs.audacity],
     items: [
       { tipo: 'video', src: '/assets/runfo.mp4', poster: '/assets/runfospl.webp' },
@@ -122,32 +196,10 @@ const proyectos = {
       { tipo: 'imagen', src: '/assets/runfospl.webp' },
     ],
   },
-  intercambio: {
-    titulo: 'Intercambios Gutierrada',
-    descripcion: 'Organiza y participa en un intercambio navideño digital para el año 2025. Una plataforma que facilita la gestión y participación en eventos de intercambio de regalos durante la temporada navideña.',
-    descripcionbreve: 'Una plataforma digital para organizar y participar en intercambios navideños.',
-    color: 'rgba(34, 167, 167, 0.692)',
-    tecnologias: [tecs.flutter, tecs.firebase],
-    items: [
-      { tipo: 'imagen', src: '/assets/intercambios.webp' },
-      { tipo: 'imagen', src: '/assets/intercambios1.webp' },
-      { tipo: 'imagen', src: '/assets/intercambios2.webp' },
-    ],
-  },
-  pov: {
-    titulo: 'Punto de venta para gimnasio',
-    descripcion: 'Un sistema de punto de venta digital para gimnasios que optimiza la gestión de ventas e inventario. Un proyecto que aún se encuentra en desarrollo. Integra APIs creadas en Go que se comunican con las APIs de Mercado Pago para el uso de terminales de pago Point Smart 2 y otros servicios en Google Cloud como Firestore para alojar, sincronizar y compartir información entre las distintas sucursales.',
-    descripcionbreve: 'Un sistema de punto de venta diseñado específicamente para gimnasios, facilitando la gestión de ventas, inventario y clientes de manera eficiente.',
-    color: 'rgba(167, 34, 167, 0.692)',
-    tecnologias: [tecs.flutter, tecs.gcloud, tecs.go],
-    items: [
-      { tipo: 'imagen', src: '/assets/pov.webp' },
-      { tipo: 'imagen', src: '/assets/pov2.webp' },
-    ],
-  },
 };
 
-// Estado del modal
+// Estado de filtros y modal
+let filtroActivo = 'todos';
 const estadoGaleria = {
   galeriaActual: null,
   indexActual: 0,
@@ -159,8 +211,10 @@ const modal = document.getElementById('modal-galeria');
 const modalImagen = document.getElementById('modal-imagen');
 const modalVideo = document.getElementById('modal-video');
 const modalVideoSource = document.getElementById('modal-video-source');
+const modalEstado = document.getElementById('modal-estado');
 const modalTitulo = document.getElementById('modal-titulo');
 const modalDescripcion = document.getElementById('modal-descripcion');
+const modalHighlights = document.getElementById('modal-highlights');
 const modalEnlaces = document.getElementById('modal-enlaces');
 const modalThumbnails = document.getElementById('modal-thumbnails');
 const btnAnterior = document.querySelector('.modal-anterior');
@@ -256,29 +310,33 @@ async function enviarCorreo(data) {
 
 inicializarTurnstile();
 
-function generarProyectos() {
+function generarProyectos(filtro = filtroActivo) {
   const contenedor = document.querySelector('.contenedorproyectos');
   contenedor.innerHTML = '';
 
-  Object.entries(proyectos).forEach(([id, proyecto]) => {
+  const lista = Object.entries(proyectos).filter(
+    ([, proyecto]) => filtro === 'todos' || proyecto.categoria === filtro
+  );
+
+  lista.forEach(([id, proyecto]) => {
     const div = document.createElement('div');
-    div.className = 'proyecto';
+    div.className = `proyecto${proyecto.destacado ? ' proyecto-destacado' : ''}`;
     div.id = id;
-    div.style.backgroundColor = proyecto.color;
+    div.style.setProperty('--acento-proyecto', proyecto.acento || '#63e6be');
     div.setAttribute('data-galeria', id);
     div.setAttribute('role', 'button');
     div.setAttribute('tabindex', '0');
-    div.setAttribute('aria-label', `Ver galería de ${proyecto.titulo}`);
+    div.setAttribute('aria-label', `Ver detalles y galería de ${proyecto.titulo}`);
 
     let tecnologiasHTML = '';
     if (proyecto.tecnologias && proyecto.tecnologias.length > 0) {
-      tecnologiasHTML = '<div class="detalles">';
+      tecnologiasHTML = '<div class="proyecto-tags">';
       proyecto.tecnologias.forEach((tech) => {
         const tecInfo = obtenerTecnologia(tech.nombre);
         if (tecInfo) {
           tecnologiasHTML += `
-            <div class="tecnologia-tag" style="display: flex; align-items: center; gap: 6px; padding: 4px 8px; background: rgba(255,255,255,0.1); border-radius: 4px; font-size: 0.85rem;">
-              <img src="${tecInfo.imagen}" alt="${tech.nombre}" style="width: 16px; height: 16px; object-fit: contain;">
+            <div class="tecnologia-tag">
+              <img src="${tecInfo.imagen}" alt="${tech.nombre}">
               <span>${tech.nombre}</span>
             </div>
           `;
@@ -287,16 +345,43 @@ function generarProyectos() {
       tecnologiasHTML += '</div>';
     }
 
+    const badgeDestacado = proyecto.destacado
+      ? '<span class="proyecto-badge proyecto-badge-destacado">Destacado</span>'
+      : '';
+
     div.innerHTML = `
-      <div class="imagen" aria-hidden="true"></div>
+      <div class="imagen" aria-hidden="true">
+        <div class="proyecto-badges">
+          ${badgeDestacado}
+          <span class="proyecto-badge">${proyecto.estado}</span>
+        </div>
+      </div>
       <div class="descripcion">
         <h3>${proyecto.titulo}</h3>
         <p>${proyecto.descripcionbreve}</p>
         ${tecnologiasHTML}
+        <span class="proyecto-cta" aria-hidden="true">Ver arquitectura y galería →</span>
       </div>
     `;
 
     contenedor.appendChild(div);
+  });
+
+  inicializarGaleria();
+}
+
+function inicializarFiltros() {
+  const botones = document.querySelectorAll('.filtro-btn');
+  botones.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filtroActivo = btn.dataset.filtro;
+      botones.forEach((b) => {
+        const activo = b === btn;
+        b.classList.toggle('activo', activo);
+        b.setAttribute('aria-pressed', activo ? 'true' : 'false');
+      });
+      generarProyectos(filtroActivo);
+    });
   });
 }
 
@@ -309,39 +394,26 @@ function obtenerTecnologia(nombre) {
 }
 
 function generarTecnologias() {
-  const seccionLenguajes = document.querySelector('[data-seccion="lenguajes"]');
-  if (seccionLenguajes) {
-    seccionLenguajes.innerHTML = '';
-    tecnologias.lenguajes.forEach((tech) => {
+  Object.entries(tecnologias).forEach(([seccion, items]) => {
+    const contenedor = document.querySelector(`[data-seccion="${seccion}"]`);
+    if (!contenedor) return;
+    contenedor.innerHTML = '';
+    items.forEach((tech) => {
       const div = document.createElement('div');
       div.className = 'tecnologia';
       div.innerHTML = `
         <img src="${tech.imagen}" alt="${tech.nombre}">
         <span>${tech.nombre}</span>
       `;
-      seccionLenguajes.appendChild(div);
+      contenedor.appendChild(div);
     });
-  }
-
-  const seccionSoftware = document.querySelector('[data-seccion="software"]');
-  if (seccionSoftware) {
-    seccionSoftware.innerHTML = '';
-    tecnologias.software.forEach((tech) => {
-      const div = document.createElement('div');
-      div.className = 'tecnologia';
-      div.innerHTML = `
-        <img src="${tech.imagen}" alt="${tech.nombre}">
-        <span>${tech.nombre}</span>
-      `;
-      seccionSoftware.appendChild(div);
-    });
-  }
+  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   generarTecnologias();
+  inicializarFiltros();
   generarProyectos();
-  inicializarGaleria();
 });
 
 function inicializarGaleria() {
@@ -426,8 +498,22 @@ function mostrarItem() {
   const galeria = proyectos[estadoGaleria.galeriaActual];
   const item = galeria.items[estadoGaleria.indexActual];
 
+  modalEstado.textContent = galeria.estado || '';
+  modalEstado.style.display = galeria.estado ? 'inline-flex' : 'none';
   modalTitulo.textContent = galeria.titulo;
   modalDescripcion.textContent = galeria.descripcion || '';
+
+  modalHighlights.innerHTML = '';
+  if (galeria.highlights && galeria.highlights.length > 0) {
+    galeria.highlights.forEach((punto) => {
+      const li = document.createElement('li');
+      li.textContent = punto;
+      modalHighlights.appendChild(li);
+    });
+    modalHighlights.style.display = 'block';
+  } else {
+    modalHighlights.style.display = 'none';
+  }
 
   if (item.tipo === 'imagen') {
     modalVideo.pause();
@@ -543,7 +629,7 @@ function mostrarTecnologias() {
   tecnologiasusadas.forEach((tecnologia) => {
     const div = document.createElement('div');
     div.classList.add('tecnologia-tag');
-    div.innerHTML = ` <img src="${tecnologia.imagen}" alt="${tecnologia.nombre}"> ${tecnologia.nombre}`;
+    div.innerHTML = `<img src="${tecnologia.imagen}" alt="${tecnologia.nombre}"><span>${tecnologia.nombre}</span>`;
     modalTecnologias.appendChild(div);
   });
 }
