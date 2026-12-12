@@ -472,6 +472,11 @@ h2 {
   background-position: top center;
 }
 
+.proyecto#augurio .imagen {
+  background-image: url('/assets/augurio-cover.webp');
+  background-position: center 12%;
+}
+
 .proyecto#pez .imagen {
   background-image: url('/assets/fondopva.webp');
 }

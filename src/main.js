@@ -16,6 +16,7 @@ const tecs = {
   nosql: { nombre: 'NoSQL', imagen: '/assets/nosql.svg' },
   firebase: { nombre: 'Firebase', imagen: '/assets/firebase.svg' },
   gcloud: { nombre: 'Google Cloud', imagen: '/assets/gcloud.svg' },
+  unreal: { nombre: 'Unreal Engine', imagen: '/assets/unreal.svg' },
   unity: { nombre: 'Unity', imagen: '/assets/unity.svg' },
   construct3: { nombre: 'Construct 3', imagen: '/assets/construct3.svg' },
   gamemaker2: { nombre: 'GameMaker 2', imagen: '/assets/gamemaker2.svg' },
@@ -47,6 +48,7 @@ const tecnologias = {
     tecs.gcloud,
   ],
   videojuegos: [
+    tecs.unreal,
     tecs.unity,
     tecs.construct3,
     tecs.gamemaker2,
@@ -136,6 +138,38 @@ const proyectos = {
       { tipo: 'imagen', src: '/assets/intercambios.webp' },
       { tipo: 'imagen', src: '/assets/intercambios1.webp' },
       { tipo: 'imagen', src: '/assets/intercambios2.webp' },
+    ],
+  },
+  augurio: {
+    titulo: 'Augurio (The Chess Director\'s Cut)',
+    categoria: 'videojuegos',
+    estado: 'Epic AI MegaJam 2026',
+    acento: '#f59e0b',
+    descripcionbreve: 'Juego táctico por turnos simultáneos en tablero 10×10 para Windows y Android, con multijugador online, CPU y 14 unidades.',
+    descripcion: 'Videojuego de estrategia táctica desarrollado en equipo (ChafazonGames) para la 2026 Epic AI MegaJam de Epic Games. Dos ejércitos planean en secreto movimientos y ataques simultáneos en un tablero 10×10 hasta derrotar al Rey enemigo.',
+    highlights: [
+      'Resolución simultánea por fases (movimiento, conflictos de destino, ataques y áreas explosivas) con 4 tipos de movimiento y 4 de ataque.',
+      '14 unidades con habilidades distintas (nigromancia, curación, evolución y proyectiles), economía de monedas de acción y guía interactiva integrada.',
+      'Modos local para 2 jugadores, contra CPU y multijugador online, publicado en itch.io para Windows y Android.',
+    ],
+    enlaces: [
+      {
+        href: 'https://crisgamez.itch.io/augurio-the-chess-directors-cut',
+        label: 'Ver en itch.io',
+        clase: 'boton-contacto',
+      },
+      {
+        href: 'https://itch.io/jam/2026-epic-ai-megajam/rate/5377012',
+        label: 'Entrada en Epic AI MegaJam',
+        clase: 'boton-linkedin',
+      },
+    ],
+    tecnologias: [tecs.unreal],
+    items: [
+      { tipo: 'imagen', src: '/assets/augurio-cover.webp' },
+      { tipo: 'imagen', src: '/assets/augurio-2.webp' },
+      { tipo: 'imagen', src: '/assets/augurio-1.webp' },
+      { tipo: 'imagen', src: '/assets/augurio-3.webp' },
     ],
   },
   pez: {
@@ -371,8 +405,24 @@ function generarProyectos(filtro = filtroActivo) {
 }
 
 function inicializarFiltros() {
+  const todos = Object.values(proyectos);
+  const conteos = {
+    todos: todos.length,
+    software: todos.filter((p) => p.categoria === 'software').length,
+    videojuegos: todos.filter((p) => p.categoria === 'videojuegos').length,
+  };
+  const etiquetas = {
+    todos: 'Todos',
+    software: 'Aplicaciones y Web',
+    videojuegos: 'Videojuegos',
+  };
+
   const botones = document.querySelectorAll('.filtro-btn');
   botones.forEach((btn) => {
+    const key = btn.dataset.filtro;
+    if (etiquetas[key] && conteos[key] !== undefined) {
+      btn.textContent = `${etiquetas[key]} (${conteos[key]})`;
+    }
     btn.addEventListener('click', () => {
       filtroActivo = btn.dataset.filtro;
       botones.forEach((b) => {
@@ -544,7 +594,7 @@ function mostrarEnlaces() {
   const galeria = proyectos[estadoGaleria.galeriaActual];
   modalEnlaces.innerHTML = '';
 
-  const enlaces = [];
+  const enlaces = Array.isArray(galeria.enlaces) ? [...galeria.enlaces] : [];
   if (galeria.repo) {
     enlaces.push({
       href: galeria.repo,
@@ -562,7 +612,7 @@ function mostrarEnlaces() {
 
   enlaces.forEach((enlace) => {
     const a = document.createElement('a');
-    a.className = `boton modal-enlace ${enlace.clase}`;
+    a.className = `boton modal-enlace ${enlace.clase || 'boton-github'}`;
     a.href = enlace.href;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
