@@ -1,4 +1,6 @@
 // Fuente única de verdad para tecnologías y proyectos (usada en build SSR/SSG y en cliente)
+export const CONTACTO_EMAIL = 'creadorcris@gmail.com';
+
 export const tecs = {
   php: { nombre: 'PHP', imagen: '/assets/php.svg' },
   go: { nombre: 'Go', imagen: '/assets/go.svg' },
@@ -85,6 +87,18 @@ export const proyectos = {
       'Reportes financieros con exportación a CSV/Excel y API versionada (/api/v1).',
       'Flujo de ingeniería asistido por agentes y skills especializados por dominio (BD, UX y hardware), validado con 114 pruebas Pest y CI/CD en GitHub Actions.',
     ],
+    en: {
+      titulo: 'Body Evolution Gym',
+      estado: 'In Production',
+      descripcionbreve: 'Production web and biometric management system for a gym: members, subscriptions, sales, financial reports, and fingerprint access.',
+      descripcion: 'Production web application that powers daily gym operations, unifying member management, finances, audit logs, and local front-desk hardware.',
+      highlights: [
+        'Domain-driven architecture in Laravel 13 + PostgreSQL with role-based access control (admin/receptionist), audit trails, and SQL backups.',
+        'Local Java 21 hardware bridge for DigitalPersona fingerprint readers (login & 1:N identification) and automated thermal receipt printing.',
+        'Financial reporting with CSV/Excel export and versioned REST API (/api/v1).',
+        'AI-assisted engineering workflow with domain-specific agents and skills (DB, UX, hardware), backed by 114 Pest tests and GitHub Actions CI/CD.',
+      ],
+    },
     repo: 'https://github.com/SuperrCris/bodyevolutiongym',
     tecnologias: [tecs.laravel, tecs.php, tecs.java, tecs.sql, tecs.tailwind, tecs.javascript],
     items: [
@@ -107,6 +121,17 @@ export const proyectos = {
       'APIs desarrolladas en Go que integran las APIs oficiales de Mercado Pago para operar terminales Point Smart 2.',
       'Infraestructura en Google Cloud y Firestore para alojar y sincronizar información entre distintas sucursales.',
     ],
+    en: {
+      titulo: 'Gym Point of Sale (POS)',
+      estado: 'In Development',
+      descripcionbreve: 'Multi-branch POS for gym supplements and inventory with Mercado Pago Point Smart 2 payment terminal integration.',
+      descripcion: 'Point-of-sale system tailored for gyms to streamline counter sales, inventory tracking, and real-time multi-branch synchronization.',
+      highlights: [
+        'Cross-platform Flutter client featuring shopping cart, category filters, and real-time stock tracking.',
+        'Go backend APIs integrating Mercado Pago Point Smart 2 physical payment terminals.',
+        'Google Cloud and Firestore architecture for syncing sales and inventory across branches.',
+      ],
+    },
     tecnologias: [tecs.flutter, tecs.go, tecs.gcloud, tecs.nosql],
     items: [
       { tipo: 'imagen', src: '/assets/pov.webp' },
@@ -125,6 +150,17 @@ export const proyectos = {
       'Persistencia en la nube con Firebase y Google Cloud para seguimiento y resguardo de resultados.',
       'Generación y exportación automática de resultados a Excel para agilizar la labor del departamento de orientación.',
     ],
+    en: {
+      titulo: 'Digital Belarmino Vocational Test',
+      estado: 'University Thesis',
+      descripcionbreve: 'Digital career-guidance platform for incoming university students with cloud storage and automated Excel reporting.',
+      descripcion: 'Digital version of the Belarmino vocational assessment built as a university thesis to automate evaluation, scoring, and counselor reporting.',
+      highlights: [
+        'Flutter application implementing 4 interactive aptitude, occupational interest, and career-preference inventories.',
+        'Cloud persistence with Firebase and Google Cloud for secure student tracking.',
+        'Automated Excel export to streamline counseling workflows.',
+      ],
+    },
     tecnologias: [tecs.flutter, tecs.firebase, tecs.gcloud],
     items: [
       { tipo: 'imagen', src: '/assets/vocacional1.webp' },
@@ -144,6 +180,16 @@ export const proyectos = {
       'Interfaz ágil construida en Flutter enfocada en uso sencillo para participantes de todas las edades.',
       'Sincronización y almacenamiento en tiempo real mediante Firebase.',
     ],
+    en: {
+      titulo: 'Intercambios Gutierrada',
+      estado: 'Personal Project',
+      descripcionbreve: 'Digital Secret Santa app for organizing draws and managing family gift exchanges.',
+      descripcion: 'Mobile platform built to simplify participant registration, gift draw matching, and event coordination.',
+      highlights: [
+        'Clean Flutter interface designed for effortless use across all age groups.',
+        'Real-time synchronization and storage powered by Firebase.',
+      ],
+    },
     tecnologias: [tecs.flutter, tecs.firebase],
     items: [
       { tipo: 'imagen', src: '/assets/intercambios.webp' },
@@ -164,6 +210,30 @@ export const proyectos = {
       'Modos local para 2 jugadores, contra CPU y multijugador online, publicado en itch.io para Windows y Android.',
       'Pipeline asistido por IA con servidor MCP para Unreal Engine, agentes personalizados de documentación/cumplimiento y prototipado 3D (Tripo3D), bajo arquitectura y revisión del equipo.',
     ],
+    en: {
+      titulo: "Augurio (The Chess Director's Cut)",
+      estado: 'Epic AI MegaJam 2026',
+      descripcionbreve: 'Simultaneous turn-based tactical game on a 10×10 board for Windows & Android with online multiplayer, CPU, and 14 units.',
+      descripcion: 'Tactical strategy game created with team ChafazonGames for Epic Games\' 2026 Epic AI MegaJam. Both players secretly plan simultaneous moves and attacks on a 10×10 board until the opposing King falls.',
+      highlights: [
+        'Phased simultaneous resolution (movement, contested destinations, attacks, and area explosions) with 4 movement types and 4 attack types.',
+        '14 distinct units (necromancy, healing, pawn evolution, projectiles), action-coin economy, and built-in unit guide.',
+        'Local 2-player, CPU, and online multiplayer modes released on itch.io for Windows and Android.',
+        'AI-assisted pipeline using an Unreal Engine MCP server, custom documentation/compliance agents, and 3D prototyping (Tripo3D) under team direction.',
+      ],
+      enlaces: [
+        {
+          href: 'https://crisgamez.itch.io/augurio-the-chess-directors-cut',
+          label: 'View on itch.io',
+          clase: 'boton-contacto',
+        },
+        {
+          href: 'https://itch.io/jam/2026-epic-ai-megajam/rate/5377012',
+          label: 'Epic AI MegaJam Entry',
+          clase: 'boton-linkedin',
+        },
+      ],
+    },
     enlaces: [
       {
         href: 'https://crisgamez.itch.io/augurio-the-chess-directors-cut',
@@ -196,6 +266,17 @@ export const proyectos = {
       'Arte visual original diseñado desde cero y gestión de datos/servicios con Firebase y Google Cloud.',
       'Actualmente en planes de relanzamiento actualizado.',
     ],
+    en: {
+      titulo: 'Pez vs Anzuelos',
+      estado: 'Play Store',
+      descripcionbreve: 'Casual mobile survival game with integrated monetization (ads & IAP) and original artwork.',
+      descripcion: 'Casual arcade game previously published on Google Play Store where players dodge fishing hooks and collect power-ups to beat high scores.',
+      highlights: [
+        'End-to-end mobile monetization integrating AdMob ads and in-app purchases.',
+        'Original hand-crafted artwork paired with Firebase and Google Cloud services.',
+        'Currently planned for an updated relaunch.',
+      ],
+    },
     tecnologias: [tecs.construct3, tecs.firebase, tecs.admob, tecs.gcloud, tecs.paintnet, tecs.audacity],
     items: [
       { tipo: 'video', src: '/assets/pva.mp4', poster: '/assets/fondopva.webp' },
@@ -215,6 +296,16 @@ export const proyectos = {
       '4 minijuegos principales implementados en Unity y C# enfocados en aritmética básica para niños.',
       'Trabajo colaborativo directo con el creador del material pedagógico original para validar mecánicas.',
     ],
+    en: {
+      titulo: 'Círculos Mágicos Matemáticos',
+      estado: 'Collaborative MVP',
+      descripcionbreve: 'Educational Unity MVP adapting the CMM teaching method into 4 interactive math mini-games.',
+      descripcion: 'Interactive digital adaptation of the Círculos Mágicos Matemáticos didactic method, built alongside teammates and the original educator to foster playful math learning.',
+      highlights: [
+        '4 core mini-games implemented in Unity and C# focused on elementary arithmetic.',
+        'Direct collaboration with the original method creator to validate learning mechanics.',
+      ],
+    },
     tecnologias: [tecs.unity, tecs.csharp, tecs.paintnet, tecs.audacity],
     items: [
       { tipo: 'video', src: '/assets/cmm.mp4', poster: '/assets/cmm.webp' },
@@ -235,6 +326,16 @@ export const proyectos = {
       'Generación procedural de terreno implementada en GameMaker Studio 2.',
       'Arte pixel-art y edición de audio propios completados en un sprint de 2 semanas.',
     ],
+    en: {
+      titulo: 'RUNFO',
+      estado: 'Opera Game Jam 2020',
+      descripcionbreve: 'Action arcade game built in 2 weeks for Opera Game Jam 2020 featuring procedural terrain generation.',
+      descripcion: 'Fast-paced arcade game where you outrun a UFO while dodging dynamic obstacles, built end-to-end during a 2-week international game jam.',
+      highlights: [
+        'Procedural terrain generation implemented in GameMaker Studio 2.',
+        'Custom pixel art and audio editing shipped within a 2-week sprint.',
+      ],
+    },
     tecnologias: [tecs.gamemaker2, tecs.paintnet, tecs.audacity],
     items: [
       { tipo: 'video', src: '/assets/runfo.mp4', poster: '/assets/runfospl.webp' },
@@ -243,3 +344,12 @@ export const proyectos = {
     ],
   },
 };
+
+export function obtenerProyectoLocalizado(id, idioma = 'es') {
+  const base = proyectos[id];
+  if (!base) return null;
+  if (idioma === 'en' && base.en) {
+    return { ...base, ...base.en };
+  }
+  return base;
+}

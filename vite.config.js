@@ -12,7 +12,7 @@ function prerenderPortafolioPlugin() {
 
       let out = html.replace(
         '<div class="contenedorproyectos"></div>',
-        `<div class="contenedorproyectos">${renderProyectosHTML()}</div>`
+        `<div class="contenedorproyectos">${renderProyectosHTML('es')}</div>`
       );
 
       out = out.replace(
@@ -42,6 +42,7 @@ export default defineConfig({
       input: {
         principal: resolve(import.meta.dirname, 'index.html'),
         cv: resolve(import.meta.dirname, 'cv.html'),
+        cvEn: resolve(import.meta.dirname, 'cv-en.html'),
       },
     },
   },

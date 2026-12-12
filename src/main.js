@@ -1,14 +1,18 @@
 import './assets/estilos.css';
-import { tecnologias, proyectos } from './data.js';
+import { CONTACTO_EMAIL, tecnologias, proyectos, obtenerProyectoLocalizado } from './data.js';
+import { traducciones } from './i18n.js';
 import { renderProyectosHTML, renderTecnologiasSeccion } from './render.js';
 
-// Estado de filtros y modal
+// Estado global
+let idiomaActual = 'es';
 let filtroActivo = 'todos';
 const estadoGaleria = {
   galeriaActual: null,
   indexActual: 0,
   elementoOrigen: null,
 };
+
+const t = (clave) => (traducciones[idiomaActual] || traducciones.es)[clave] || clave;
 
 // Elementos del DOM
 const modal = document.getElementById('modal-galeria');
@@ -29,6 +33,7 @@ const modalTecnologias = document.querySelector('.tecnologias-usadas');
 const formularioContacto = document.getElementById('formulario-contacto');
 const estadoFormulario = document.getElementById('estado-formulario');
 const botonEnviar = formularioContacto.querySelector('.boton-enviar');
+const btnCopiarCorreo = document.getElementById('btn-copiar-correo');
 const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY || '0x4AAAAAAE06T2jhBNboUcbu';
 const urlContacto = import.meta.env.VITE_CONTACT_API_URL || (
   import.meta.env.DEV
@@ -57,8 +62,8 @@ function inicializarTurnstile() {
       sitekey: turnstileSiteKey,
       action: 'contact',
       callback: () => mostrarEstadoFormulario(''),
-      'expired-callback': () => mostrarEstadoFormulario('La verificación expiró. Complétala de nuevo.', 'error'),
-      'error-callback': () => mostrarEstadoFormulario('No se pudo cargar la verificación. Inténtalo de nuevo.', 'error'),
+      'expired-callback': () => mostrarEstadoFormulario(t('contacto.turnstileExpirado'), 'error'),
+      'error-callback': () => mostrarEstadoFormulario(t('contacto.turnstileError'), 'error'),
     });
     return;
   }
@@ -71,7 +76,7 @@ formularioContacto.addEventListener('submit', (e) => {
   const tokenTurnstile = window.turnstile?.getResponse(turnstileWidgetId);
 
   if (!tokenTurnstile) {
-    mostrarEstadoFormulario('Completa la verificación antes de enviar el mensaje.', 'error');
+    mostrarEstadoFormulario(t('contacto.faltaTurnstile'), 'error');
     return;
   }
 
@@ -87,7 +92,7 @@ formularioContacto.addEventListener('submit', (e) => {
 
 async function enviarCorreo(data) {
   botonEnviar.disabled = true;
-  mostrarEstadoFormulario('Enviando mensaje...');
+  mostrarEstadoFormulario(t('contacto.enviando'));
 
   try {
     const respuesta = await fetch(urlContacto, {
@@ -100,10 +105,10 @@ async function enviarCorreo(data) {
 
     if (!respuesta.ok) {
       const mensaje = (await respuesta.text()).trim();
-      throw new Error(mensaje || `Error del servidor (${respuesta.status}).`);
+      throw new Error(mensaje || `Error (${respuesta.status}).`);
     }
     formularioContacto.reset();
-    mostrarEstadoFormulario('Mensaje enviado correctamente.', 'exito');
+    mostrarEstadoFormulario(t('contacto.exito'), 'exito');
   } catch (error) {
     mostrarEstadoFormulario(error.message, 'error');
   } finally {
@@ -113,6 +118,30 @@ async function enviarCorreo(data) {
 }
 
 inicializarTurnstile();
+
+function inicializarCopiarCorreo() {
+  if (!btnCopiarCorreo) return;
+  let timer;
+  btnCopiarCorreo.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACTO_EMAIL);
+    } catch {
+      const tmp = document.createElement('input');
+      tmp.value = CONTACTO_EMAIL;
+      document.body.appendChild(tmp);
+      tmp.select();
+      document.execCommand('copy');
+      tmp.remove();
+    }
+    btnCopiarCorreo.textContent = t('contacto.copiado');
+    btnCopiarCorreo.classList.add('copiado');
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      btnCopiarCorreo.textContent = t('contacto.copiar');
+      btnCopiarCorreo.classList.remove('copiado');
+    }, 2200);
+  });
+}
 
 function asegurarContenidoInicial() {
   Object.keys(tecnologias).forEach((seccion) => {
@@ -124,8 +153,29 @@ function asegurarContenidoInicial() {
 
   const contenedorProyectos = document.querySelector('.contenedorproyectos');
   if (contenedorProyectos && contenedorProyectos.children.length === 0) {
-    contenedorProyectos.innerHTML = renderProyectosHTML();
+    contenedorProyectos.innerHTML = renderProyectosHTML(idiomaActual);
   }
+}
+
+function actualizarEtiquetasFiltros() {
+  const todos = Object.values(proyectos);
+  const conteos = {
+    todos: todos.length,
+    software: todos.filter((p) => p.categoria === 'software').length,
+    videojuegos: todos.filter((p) => p.categoria === 'videojuegos').length,
+  };
+  const etiquetas = {
+    todos: t('proyectos.filtroTodos'),
+    software: t('proyectos.filtroSoftware'),
+    videojuegos: t('proyectos.filtroVideojuegos'),
+  };
+
+  document.querySelectorAll('.filtro-btn').forEach((btn) => {
+    const key = btn.dataset.filtro;
+    if (etiquetas[key] && conteos[key] !== undefined) {
+      btn.textContent = `${etiquetas[key]} (${conteos[key]})`;
+    }
+  });
 }
 
 function aplicarFiltroProyectos(filtro = filtroActivo) {
@@ -135,25 +185,84 @@ function aplicarFiltroProyectos(filtro = filtroActivo) {
   });
 }
 
-function inicializarFiltros() {
-  const todos = Object.values(proyectos);
-  const conteos = {
-    todos: todos.length,
-    software: todos.filter((p) => p.categoria === 'software').length,
-    videojuegos: todos.filter((p) => p.categoria === 'videojuegos').length,
-  };
-  const etiquetas = {
-    todos: 'Todos',
-    software: 'Aplicaciones y Web',
-    videojuegos: 'Videojuegos',
-  };
+function aplicarIdioma(nuevoIdioma, rerenderProyectos = true) {
+  idiomaActual = nuevoIdioma === 'en' ? 'en' : 'es';
+  document.documentElement.lang = idiomaActual;
+  document.title = t('meta.title');
 
+  try {
+    localStorage.setItem('portafolio-lang', idiomaActual);
+  } catch {
+    // Ignorar en entornos sin storage
+  }
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n;
+    if (traducciones[idiomaActual][key]) {
+      el.textContent = traducciones[idiomaActual][key];
+    }
+  });
+
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    const key = el.dataset.i18nPlaceholder;
+    if (traducciones[idiomaActual][key]) {
+      el.placeholder = traducciones[idiomaActual][key];
+      el.setAttribute('aria-label', traducciones[idiomaActual][key]);
+    }
+  });
+
+  document.querySelectorAll('[data-cv-link]').forEach((a) => {
+    a.setAttribute('href', t('cv.href'));
+    a.setAttribute('download', t('cv.download'));
+  });
+
+  document.querySelectorAll('.idioma-btn').forEach((btn) => {
+    const activo = btn.dataset.idioma === idiomaActual;
+    btn.classList.toggle('activo', activo);
+    btn.setAttribute('aria-pressed', activo ? 'true' : 'false');
+  });
+
+  actualizarEtiquetasFiltros();
+
+  if (rerenderProyectos) {
+    const contenedorProyectos = document.querySelector('.contenedorproyectos');
+    if (contenedorProyectos) {
+      contenedorProyectos.innerHTML = renderProyectosHTML(idiomaActual);
+      aplicarFiltroProyectos(filtroActivo);
+      inicializarGaleria();
+    }
+  }
+
+  if (modal.classList.contains('activo') && estadoGaleria.galeriaActual) {
+    mostrarItem();
+  }
+}
+
+function inicializarSelectorIdioma() {
+  document.querySelectorAll('.idioma-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.idioma !== idiomaActual) {
+        aplicarIdioma(btn.dataset.idioma, true);
+      }
+    });
+  });
+
+  let guardado = null;
+  try {
+    guardado = localStorage.getItem('portafolio-lang');
+  } catch {
+    // Ignorar
+  }
+  if (guardado === 'en') {
+    aplicarIdioma('en', true);
+  } else {
+    actualizarEtiquetasFiltros();
+  }
+}
+
+function inicializarFiltros() {
   const botones = document.querySelectorAll('.filtro-btn');
   botones.forEach((btn) => {
-    const key = btn.dataset.filtro;
-    if (etiquetas[key] && conteos[key] !== undefined) {
-      btn.textContent = `${etiquetas[key]} (${conteos[key]})`;
-    }
     btn.addEventListener('click', () => {
       filtroActivo = btn.dataset.filtro;
       botones.forEach((b) => {
@@ -170,6 +279,8 @@ document.addEventListener('DOMContentLoaded', () => {
   asegurarContenidoInicial();
   inicializarFiltros();
   inicializarGaleria();
+  inicializarCopiarCorreo();
+  inicializarSelectorIdioma();
 });
 
 function inicializarGaleria() {
@@ -205,7 +316,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 function abrirGaleria(galeriaId, elementoOrigen = null) {
-  const galeria = proyectos[galeriaId];
+  const galeria = obtenerProyectoLocalizado(galeriaId, idiomaActual);
 
   if (!galeria || galeria.items.length === 0) {
     return;
@@ -254,7 +365,7 @@ function mostrarSiguiente() {
 }
 
 function mostrarItem() {
-  const galeria = proyectos[estadoGaleria.galeriaActual];
+  const galeria = obtenerProyectoLocalizado(estadoGaleria.galeriaActual, idiomaActual);
   const item = galeria.items[estadoGaleria.indexActual];
 
   modalEstado.textContent = galeria.estado || '';
@@ -277,7 +388,7 @@ function mostrarItem() {
   if (item.tipo === 'imagen') {
     modalVideo.pause();
     modalImagen.src = item.src;
-    modalImagen.alt = `${galeria.titulo} — vista ${estadoGaleria.indexActual + 1}`;
+    modalImagen.alt = `${galeria.titulo} — ${estadoGaleria.indexActual + 1}`;
     modalImagen.style.display = 'block';
     modalVideo.style.display = 'none';
   } else if (item.tipo === 'video') {
@@ -294,27 +405,26 @@ function mostrarItem() {
     modalImagen.style.display = 'none';
   }
 
-  actualizarThumbnails();
-  mostrarEnlaces();
-  mostrarTecnologias();
+  actualizarThumbnails(galeria);
+  mostrarEnlaces(galeria);
+  mostrarTecnologias(galeria);
 }
 
-function mostrarEnlaces() {
-  const galeria = proyectos[estadoGaleria.galeriaActual];
+function mostrarEnlaces(galeria) {
   modalEnlaces.innerHTML = '';
 
   const enlaces = Array.isArray(galeria.enlaces) ? [...galeria.enlaces] : [];
   if (galeria.repo) {
     enlaces.push({
       href: galeria.repo,
-      label: 'Ver repositorio en GitHub',
+      label: t('modal.verRepo'),
       clase: 'boton-github',
     });
   }
   if (galeria.demo) {
     enlaces.push({
       href: galeria.demo,
-      label: 'Ver demostración',
+      label: t('modal.verDemo'),
       clase: 'boton-linkedin',
     });
   }
@@ -332,8 +442,7 @@ function mostrarEnlaces() {
   modalEnlaces.style.display = enlaces.length > 0 ? 'flex' : 'none';
 }
 
-function actualizarThumbnails() {
-  const galeria = proyectos[estadoGaleria.galeriaActual];
+function actualizarThumbnails(galeria) {
   modalThumbnails.innerHTML = '';
 
   galeria.items.forEach((item, index) => {
@@ -343,8 +452,8 @@ function actualizarThumbnails() {
     thumb.setAttribute(
       'aria-label',
       item.tipo === 'video'
-        ? `Ver video de ${galeria.titulo}`
-        : `Ver imagen ${index + 1} de ${galeria.titulo}`
+        ? `Video — ${galeria.titulo}`
+        : `${galeria.titulo} — ${index + 1}`
     );
 
     if (item.tipo === 'imagen') {
@@ -382,8 +491,8 @@ function actualizarThumbnails() {
   });
 }
 
-function mostrarTecnologias() {
-  const tecnologiasusadas = proyectos[estadoGaleria.galeriaActual].tecnologias || [];
+function mostrarTecnologias(galeria) {
+  const tecnologiasusadas = galeria.tecnologias || [];
   modalTecnologias.innerHTML = '';
   tecnologiasusadas.forEach((tecnologia) => {
     const div = document.createElement('div');

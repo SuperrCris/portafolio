@@ -35,6 +35,7 @@
             "@id": "https://portafolio-de-cristian-gamez.web.app/#persona",
             "name": "Cristian Gámez",
             "url": "https://portafolio-de-cristian-gamez.web.app/",
+            "email": "mailto:creadorcris@gmail.com",
             "image": "https://portafolio-de-cristian-gamez.web.app/assets/fotomia.webp",
             "jobTitle": "Desarrollador de Software Full-Stack",
             "description": "Desarrollador de software Full-Stack especializado en aplicaciones web y móviles en producción, APIs, integración con hardware y videojuegos.",
@@ -73,7 +74,7 @@
             "url": "https://portafolio-de-cristian-gamez.web.app/",
             "name": "Portafolio de Cristian Gámez",
             "description": "Portafolio profesional de Cristian Gámez.",
-            "inLanguage": "es",
+            "inLanguage": ["es", "en"],
             "about": { "@id": "https://portafolio-de-cristian-gamez.web.app/#persona" }
           }
         ]
@@ -87,14 +88,21 @@
           <img src="/assets/planeta.png" alt="" aria-hidden="true" width="28" height="28" />
           <span>Cristian Gámez</span>
         </a>
-        <nav aria-label="Navegación principal">
-          <ul class="nav-enlaces">
-            <li><a href="#proyectos">Proyectos</a></li>
-            <li><a href="#habilidades">Habilidades</a></li>
-            <li><a href="#sobre-mi">Sobre mí</a></li>
-            <li><a href="#contacto" class="nav-cta">Contacto</a></li>
-          </ul>
-        </nav>
+        <div class="nav-acciones">
+          <nav aria-label="Navegación principal">
+            <ul class="nav-enlaces">
+              <li><a href="#proyectos" data-i18n="nav.proyectos">Proyectos</a></li>
+              <li><a href="#habilidades" data-i18n="nav.habilidades">Habilidades</a></li>
+              <li><a href="#sobre-mi" data-i18n="nav.sobreMi">Sobre mí</a></li>
+              <li><a href="#contacto" class="nav-cta" data-i18n="nav.contacto">Contacto</a></li>
+            </ul>
+          </nav>
+          <div class="selector-idioma" role="group" aria-label="Cambiar idioma / Switch language">
+            <button type="button" class="idioma-btn activo" data-idioma="es" aria-pressed="true">ES</button>
+            <span class="idioma-sep" aria-hidden="true">|</span>
+            <button type="button" class="idioma-btn" data-idioma="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -106,12 +114,14 @@
           <div class="informacion">
             <div class="disponibilidad">
               <span class="punto-activo" aria-hidden="true"></span>
-              <span>Disponible para proyectos y oportunidades Full-Stack</span>
+              <span data-i18n="hero.disponibilidad">Disponible para proyectos y oportunidades Full-Stack</span>
             </div>
 
-            <h1 class="nombre">Cristian Gámez</h1>
-            <h2>Desarrollador de Software Full-Stack · Aplicaciones Web, Móviles y Videojuegos</h2>
-            <p class="resumen-hero">
+            <h1 class="nombre">
+              <span class="nombre-principal">Cristian Gámez</span>
+              <span class="nombre-rol" data-i18n="hero.rol">Desarrollador de Software Full-Stack · Aplicaciones Web, Móviles y Videojuegos</span>
+            </h1>
+            <p class="resumen-hero" data-i18n="hero.resumen">
               Construyo sistemas completos listos para producción: aplicaciones web y móviles, APIs, integración con hardware (biometría y terminales de pago) y videojuegos multiplataforma.
             </p>
 
@@ -120,7 +130,7 @@
                 <span class="boton-icono" aria-hidden="true">
                   <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm0 1.8 8 5.2 8-5.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
                 </span>
-                <span>Contáctame</span>
+                <span data-i18n="hero.ctaContacto">Contáctame</span>
               </a>
 
               <a class="boton boton-github" href="https://github.com/SuperrCris" target="_blank" rel="noopener noreferrer">
@@ -137,11 +147,11 @@
                 <span>LinkedIn</span>
               </a>
 
-              <a class="boton boton-cv" href="/assets/CV-CRISTIAN-ESCALANTE.pdf" download="Cristian-Escalante-CV.pdf">
+              <a class="boton boton-cv" id="enlace-cv-hero" data-cv-link href="/assets/CV-CRISTIAN-ESCALANTE.pdf" download="Cristian-Gamez-CV-ES.pdf">
                 <span class="boton-icono" aria-hidden="true">
                   <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v2h14v-2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
                 </span>
-                <span>Descargar CV</span>
+                <span data-i18n="hero.ctaCv">Descargar CV</span>
               </a>
             </div>
           </div>
@@ -150,8 +160,8 @@
         <!-- Proyectos -->
         <section class="bloque-seccion" id="proyectos">
           <div class="encabezado-seccion">
-            <h2>Proyectos destacados</h2>
-            <p class="subtitulo-bloque">Sistemas en producción, aplicaciones de pila completa y videojuegos. Haz clic en cualquier tarjeta para ver arquitectura, capturas y detalles.</p>
+            <h2 data-i18n="proyectos.titulo">Proyectos destacados</h2>
+            <p class="subtitulo-bloque" data-i18n="proyectos.subtitulo">Sistemas en producción, aplicaciones de pila completa y videojuegos. Haz clic en cualquier tarjeta para ver arquitectura, capturas y detalles.</p>
           </div>
           <div class="filtros-proyectos" role="group" aria-label="Filtrar proyectos por categoría">
             <button type="button" class="filtro-btn activo" data-filtro="todos" aria-pressed="true">Todos (8)</button>
@@ -164,28 +174,28 @@
         <!-- Habilidades técnicas -->
         <section class="bloque-seccion" id="habilidades">
           <div class="encabezado-seccion">
-            <h2>Habilidades y herramientas</h2>
-            <p class="subtitulo-bloque">Tecnologías con las que diseño, desarrollo, pruebo y despliego productos completos.</p>
+            <h2 data-i18n="habilidades.titulo">Habilidades y herramientas</h2>
+            <p class="subtitulo-bloque" data-i18n="habilidades.subtitulo">Tecnologías con las que diseño, desarrollo, pruebo y despliego productos completos.</p>
           </div>
           <div class="cajadeherramientas-contenedor">
             <div class="seccionherramienta">
-              <h3 class="subtitulo-seccion">Lenguajes</h3>
+              <h3 class="subtitulo-seccion" data-i18n="habilidades.lenguajes">Lenguajes</h3>
               <div class="cajadeherramientas" data-seccion="lenguajes"></div>
             </div>
             <div class="seccionherramienta">
-              <h3 class="subtitulo-seccion">Frameworks y plataformas</h3>
+              <h3 class="subtitulo-seccion" data-i18n="habilidades.frameworks">Frameworks y plataformas</h3>
               <div class="cajadeherramientas" data-seccion="frameworks"></div>
             </div>
             <div class="seccionherramienta">
-              <h3 class="subtitulo-seccion">Datos y nube</h3>
+              <h3 class="subtitulo-seccion" data-i18n="habilidades.datos">Datos y nube</h3>
               <div class="cajadeherramientas" data-seccion="datos"></div>
             </div>
             <div class="seccionherramienta">
-              <h3 class="subtitulo-seccion">Videojuegos y diseño</h3>
+              <h3 class="subtitulo-seccion" data-i18n="habilidades.videojuegos">Videojuegos y diseño</h3>
               <div class="cajadeherramientas" data-seccion="videojuegos"></div>
             </div>
             <div class="seccionherramienta seccionherramienta-completa">
-              <h3 class="subtitulo-seccion">Flujo de ingeniería, calidad e IA</h3>
+              <h3 class="subtitulo-seccion" data-i18n="habilidades.ingenieria">Flujo de ingeniería, calidad e IA</h3>
               <div class="cajadeherramientas" data-seccion="ingenieria"></div>
             </div>
           </div>
@@ -194,34 +204,34 @@
         <!-- Sobre mí -->
         <section class="bloque-seccion" id="sobre-mi">
           <div class="encabezado-seccion">
-            <h2>Sobre mí</h2>
+            <h2 data-i18n="sobreMi.titulo">Sobre mí</h2>
           </div>
 
           <div class="hitos-grid">
             <article class="hito">
-              <strong>Producción real</strong>
-              <p>Sistemas web y de operación diaria desplegados para negocios reales con soporte continuo.</p>
+              <strong data-i18n="sobreMi.hito1Titulo">Producción real</strong>
+              <p data-i18n="sobreMi.hito1Texto">Sistemas web y de operación diaria desplegados para negocios reales con soporte continuo.</p>
             </article>
             <article class="hito">
-              <strong>Full-Stack + Hardware</strong>
-              <p>Experiencia desde UI y APIs hasta integración con lectores biométricos y terminales de pago.</p>
+              <strong data-i18n="sobreMi.hito2Titulo">Full-Stack + Hardware</strong>
+              <p data-i18n="sobreMi.hito2Texto">Experiencia desde UI y APIs hasta integración con lectores biométricos y terminales de pago.</p>
             </article>
             <article class="hito">
-              <strong>Ingeniería asistida por IA y calidad</strong>
-              <p>Flujos agénticos (MCP, agentes y skills por dominio) respaldados por pruebas automatizadas, auditoría y CI/CD.</p>
+              <strong data-i18n="sobreMi.hito3Titulo">Ingeniería asistida por IA y calidad</strong>
+              <p data-i18n="sobreMi.hito3Texto">Flujos agénticos (MCP, agentes y skills por dominio) respaldados por pruebas automatizadas, auditoría y CI/CD.</p>
             </article>
             <article class="hito">
-              <strong>Plus creativo</strong>
-              <p>Formación inicial en videojuegos multiplataforma combinando lógica, diseño y arte propio.</p>
+              <strong data-i18n="sobreMi.hito4Titulo">Plus creativo</strong>
+              <p data-i18n="sobreMi.hito4Texto">Formación inicial en videojuegos multiplataforma combinando lógica, diseño y arte propio.</p>
             </article>
           </div>
 
           <div class="descripcion-sobre-mi">
             <div class="sobremi">
-              <p>
+              <p data-i18n="sobreMi.bio1">
                 Comencé en el desarrollo de software creando videojuegos, donde aprendí a responsabilizarme tanto de la arquitectura lógica como del diseño visual para llevar ideas desde cero hasta un producto jugable.
               </p>
-              <p>
+              <p data-i18n="sobreMi.bio2">
                 Hoy aplico esa misma disciplina integral al desarrollo de aplicaciones web, móviles y de escritorio de pila completa, APIs e integraciones con servicios en la nube y dispositivos locales. Busco aportar en equipos donde la calidad técnica y el impacto real en las personas importen.
               </p>
             </div>
@@ -231,30 +241,38 @@
         <!-- Contacto -->
         <section class="bloque-seccion" id="contacto">
           <div class="encabezado-seccion">
-            <h2>¡Contáctame!</h2>
-            <p class="subtitulo-bloque">¿Tienes una vacante, proyecto o colaboración en mente? Escríbeme directamente.</p>
+            <h2 data-i18n="contacto.titulo">¡Contáctame!</h2>
+            <p class="subtitulo-bloque" data-i18n="contacto.subtitulo">¿Tienes una vacante, proyecto o colaboración en mente? Escríbeme por formulario o directamente a mi correo.</p>
           </div>
+
+          <div class="contacto-directo">
+            <span class="contacto-directo-etiqueta" data-i18n="contacto.directoEtiqueta">Contacto directo:</span>
+            <a class="correo-directo-link" href="mailto:creadorcris@gmail.com">creadorcris@gmail.com</a>
+            <button type="button" class="boton-copiar-correo" id="btn-copiar-correo" data-i18n="contacto.copiar">Copiar correo</button>
+          </div>
+
           <div class="contacto">
             <div class="foto-mia" role="img" aria-label="Fotografía de Cristian Gámez"></div>
             <form class="formulario" id="formulario-contacto">
-              <input type="text" name="nombre" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="name" required />
-              <input type="email" name="correo" placeholder="Tu correo" aria-label="Tu correo" autocomplete="email" required />
-              <textarea name="contenido" placeholder="Tu mensaje" aria-label="Tu mensaje" rows="4" required></textarea>
+              <input type="text" name="nombre" placeholder="Tu nombre" data-i18n-placeholder="contacto.phNombre" aria-label="Tu nombre" autocomplete="name" required />
+              <input type="email" name="correo" placeholder="Tu correo" data-i18n-placeholder="contacto.phCorreo" aria-label="Tu correo" autocomplete="email" required />
+              <textarea name="contenido" placeholder="Tu mensaje" data-i18n-placeholder="contacto.phMensaje" aria-label="Tu mensaje" rows="4" required></textarea>
               <div class="cf-turnstile" data-sitekey="0x4AAAAAAE06T2jhBNboUcbu" data-action="contact" data-theme="auto"></div>
               <p class="estado-formulario" id="estado-formulario" role="status" aria-live="polite"></p>
-              <button class="boton boton-enviar" type="submit">Enviar mensaje</button>
+              <button class="boton boton-enviar" type="submit" data-i18n="contacto.enviar">Enviar mensaje</button>
             </form>
           </div>
         </section>
       </main>
 
       <footer class="pie-pagina">
-        <p>&copy; 2026 Cristian Gámez · Desarrollador de Software Full-Stack</p>
+        <p data-i18n="footer.copy">&copy; 2026 Cristian Gámez · Desarrollador de Software Full-Stack</p>
         <div class="pie-enlaces">
+          <a href="mailto:creadorcris@gmail.com">creadorcris@gmail.com</a>
           <a href="https://github.com/SuperrCris" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/cristian-fernando-escalante-gamez-50576b268" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="/assets/CV-CRISTIAN-ESCALANTE.pdf" download="Cristian-Escalante-CV.pdf">CV (PDF)</a>
-          <a href="#inicio">Volver arriba ↑</a>
+          <a data-cv-link href="/assets/CV-CRISTIAN-ESCALANTE.pdf" download="Cristian-Gamez-CV-ES.pdf">CV (PDF)</a>
+          <a href="#inicio" data-i18n="footer.subir">Volver arriba ↑</a>
         </div>
       </footer>
     </div>

@@ -1,4 +1,5 @@
-import { tecnologias, proyectos } from './data.js';
+import { tecnologias, proyectos, obtenerProyectoLocalizado } from './data.js';
+import { traducciones } from './i18n.js';
 
 function escapeHtml(texto = '') {
   return String(texto)
@@ -22,9 +23,11 @@ export function renderTecnologiasSeccion(seccion) {
     .join('');
 }
 
-export function renderProyectosHTML() {
-  return Object.entries(proyectos)
-    .map(([id, proyecto]) => {
+export function renderProyectosHTML(idioma = 'es') {
+  const t = traducciones[idioma] || traducciones.es;
+  return Object.keys(proyectos)
+    .map((id) => {
+      const proyecto = obtenerProyectoLocalizado(id, idioma);
       const tecnologiasHTML =
         proyecto.tecnologias && proyecto.tecnologias.length > 0
           ? `<div class="proyecto-tags">${proyecto.tecnologias
@@ -49,7 +52,7 @@ export function renderProyectosHTML() {
         : '';
 
       return `
-      <article class="proyecto" id="${escapeHtml(id)}" style="--acento-proyecto: ${escapeHtml(proyecto.acento || '#63e6be')}" data-galeria="${escapeHtml(id)}" data-categoria="${escapeHtml(proyecto.categoria)}" role="button" tabindex="0" aria-label="Ver detalles y galería de ${escapeHtml(proyecto.titulo)}">
+      <article class="proyecto" id="${escapeHtml(id)}" style="--acento-proyecto: ${escapeHtml(proyecto.acento || '#63e6be')}" data-galeria="${escapeHtml(id)}" data-categoria="${escapeHtml(proyecto.categoria)}" role="button" tabindex="0" aria-label="${escapeHtml(t['proyectos.verMas'])}: ${escapeHtml(proyecto.titulo)}">
         <div class="imagen" aria-hidden="true">
           <div class="proyecto-badges">
             <span class="proyecto-badge">${escapeHtml(proyecto.estado)}</span>
@@ -60,7 +63,7 @@ export function renderProyectosHTML() {
           <p>${escapeHtml(proyecto.descripcionbreve)}</p>
           ${tecnologiasHTML}
           <div class="proyecto-pie">
-            <span class="proyecto-cta" aria-hidden="true">Ver más</span>
+            <span class="proyecto-cta" aria-hidden="true">${escapeHtml(t['proyectos.verMas'])}</span>
             ${enlaceHTML}
           </div>
         </div>
